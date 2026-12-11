@@ -39,11 +39,12 @@ A warm, quiet page where one thing is loud at a time. It opens on the business's
 | `accent` | #2f5bea |
 | `accent-ink` | #ffffff |
 | `accent-hover` | color-mix(in oklab, `accent` 85%, black) |
+| `error` | #b42318 |
 | `line` | rgb(25 22 18 / 0.14) |
 | `line-strong` | rgb(25 22 18 / 0.32) |
 | `line-on-night` | rgb(246 243 236 / 0.16) |
 
-`canvas` is the page ground, `surface` a card or framed visual on it, `panel` a tinted band, `night` the dark ground (the first screen without a photograph, a statement band, the footer). `ink` is text on light grounds, `ink-2` secondary text, `ink-3` captions; on night, `night-ink` and `night-ink-2`. `accent` is the one action colour (buttons, links in copy, the focus ring), with `accent-ink` on it and `accent-hover` its hover. `line` is a hairline, `line-strong` an input edge, `line-on-night` a hairline on night.
+`canvas` is the page ground, `surface` a card or framed visual on it, `panel` a tinted band, `night` the dark ground (the first screen without a photograph, a statement band, the footer). `ink` is text on light grounds, `ink-2` secondary text, `ink-3` captions; on night, `night-ink` and `night-ink-2`. `accent` is the one action colour (buttons, links in copy, the focus ring), with `accent-ink` on it and `accent-hover` its hover. `error` is a form answer to fix. `line` is a hairline, `line-strong` an input edge, `line-on-night` a hairline on night.
 
 ## Typography Rules
 
@@ -112,7 +113,7 @@ Nothing declared.
 
 ## Agent Prompt Guide
 
-- Colours (as `bg-`, `text-`, `border-`): `canvas`, `surface`, `panel`, `night`, `ink`, `ink-2`, `ink-3`, `night-ink`, `night-ink-2`, `accent`, `accent-ink`, `accent-hover`, `line`, `line-strong`, `line-on-night`.
+- Colours (as `bg-`, `text-`, `border-`): `canvas`, `surface`, `panel`, `night`, `ink`, `ink-2`, `ink-3`, `night-ink`, `night-ink-2`, `accent`, `accent-ink`, `accent-hover`, `error`, `line`, `line-strong`, `line-on-night`.
 - Families: `font-display`, `font-body`. Sizes: `text-display`, `text-section`, `text-title`, `text-lede`, `text-copy`, `text-label`.
 - Edges: `rounded-control`, `rounded-card`; `shadow-lift`, `shadow-card`.
 - Spacing (with `p`, `m`, `gap` and their sides): `section`, `lead`.

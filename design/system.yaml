@@ -42,6 +42,7 @@ tokens:
     accent: "#2f5bea"
     accent-ink: "#ffffff"
     accent-hover: "color-mix(in oklab, {colors.accent} 85%, black)"
+    error: "#b42318"
     line: "rgb(25 22 18 / 0.14)"
     line-strong: "rgb(25 22 18 / 0.32)"
     line-on-night: "rgb(246 243 236 / 0.16)"
@@ -116,7 +117,8 @@ sections:
     text, {colors.ink-3} captions; on night, {colors.night-ink} and
     {colors.night-ink-2}. {colors.accent} is the one action colour (buttons,
     links in copy, the focus ring), with {colors.accent-ink} on it and
-    {colors.accent-hover} its hover. {colors.line} is a hairline,
+    {colors.accent-hover} its hover. {colors.error} is a form answer to fix.
+    {colors.line} is a hairline,
     {colors.line-strong} an input edge, {colors.line-on-night} a hairline on
     night.
   typography: >
