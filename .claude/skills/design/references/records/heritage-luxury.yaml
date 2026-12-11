@@ -349,7 +349,7 @@ x_imagery:
     Centred beneath the plate in {typography.caption}, opening with the plate
     number in roman numerals (Plate I, Plate II ...), numbered in page order.
     When the brand folder records a caption it follows the number; its words
-    come from the brand folder (see standards/copy.md).
+    come from the brand folder.
   forbidden:
     - "an unframed image, or a frame in any colour but gold"
     - "rounded corners, shadows, duotone, colour wash or filter"

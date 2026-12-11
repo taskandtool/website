@@ -193,7 +193,7 @@ sections:
   dos_and_donts:
     do:
       - rule: "Use the split head (words left, card right) on purpose: a lead page's reader acts on the first screen, so the action sits beside the promise, as the landing guide asks."
-        why: "The split hero is a generated-page default when it is automatic; here it is declared, and the full-bleed work strip, the checks and the marked proof are what make this system."
+        why: "The split hero is a generated-page default when it is automatic; here it is declared, and the full-bleed work strip, the checks and the marked proof are what set this system apart."
       - rule: "Set every rating, review and certification with its source's own mark in full colour, on {colors.canvas} or {colors.panel}."
         why: "A reader trusts a rating when they can see whose it is; the marks are drawn for light ground, and in colour they are the brightest things on a quiet page."
       - rule: "Set certification and membership logos on their own {colors.canvas} bar, trimmed to their visible edges and sized by shape (a square badge taller than a wordmark) so they read as one height, on one line."
@@ -331,7 +331,7 @@ x_imagery:
   aspect_ratios: ["4/3", "3/2", "1/1", "16/9"]
   caption: >
     {typography.caption} in {colors.ink-muted} beneath the photograph. Its
-    words come from the brand folder (see standards/copy.md).
+    words come from the brand folder.
   forbidden:
     - "a photograph used as decoration"
   no_assets_supplied: >

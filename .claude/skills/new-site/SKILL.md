@@ -47,10 +47,10 @@ find or generate pictures (the `images` skill generates).
 1. **The look,** with the `design` skill, from the reference.
 2. **The page,** written whole from what `npm run list-parts` lists
    (`.claude/skills/pages/references/page-code.md`). The first screen is
-   the headline, three or four ticks that are reasons to choose them (the
-   guarantee, the choices, who does the work, the price or the terms), and
-   one button named for what the visitor gets ("Get a free estimate"), which
-   goes to the form or the phone.
+   laid out as the record says. It holds the headline, three or four ticks
+   that are reasons to choose them (the guarantee, the choices, who does the
+   work, the price or the terms), and one button named for what the visitor
+   gets ("Get a free estimate"), which goes to the form or the phone.
 3. **Review, once:** `npm run check`, then the `design` skill's review
    gate, with the `writing` skill's cold read (a sub-agent) in the same
    list. Fix the whole list in one pass, and run `npm run check` once more.

@@ -290,8 +290,7 @@ x_imagery:
   caption: >
     A caption sits in {typography.caption} and {colors.ink-quiet},
     {spacing.step-sm} beneath the photograph, left-aligned to the image's left
-    edge, one line, rarely two. Its words come from the brand folder (see
-    standards/copy.md).
+    edge, one line, rarely two. Its words come from the brand folder.
   forbidden:
     - "duotone, tint or filter"
     - "rounded corners, borders or shadows"

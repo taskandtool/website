@@ -369,7 +369,7 @@ x_imagery:
   caption: >
     A caption row beneath the image on {colors.raster}, in
     {typography.caption} in {colors.ash-faint}, when the brand folder records
-    one. Its words come from the brand folder (see standards/copy.md).
+    one. Its words come from the brand folder.
   accepts: [screenshot]   # a capture of the product's own interface is this system's material, not a defect
   forbidden:
     - "a tint, duotone or filter"

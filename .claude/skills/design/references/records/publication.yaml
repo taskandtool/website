@@ -179,7 +179,7 @@ sections:
       - rule: "Don't round a corner, photographs included."
         why: "Print is cut square; a rounded corner turns a news picture into an app tile."
       - rule: "Don't use warm cream paper."
-        why: "Cream is the generated 'editorial' default ; this is newsprint-white."
+        why: "Cream is the generated 'editorial' default; this is newsprint-white."
       - rule: "Don't add a second accent colour or spend {colors.red} on anything but kickers and the one button."
         why: "Red is how a reader finds the next story; any other red or a second colour competes with the kickers and the page loses its scanning order."
       - rule: "Don't set headlines in all capitals."

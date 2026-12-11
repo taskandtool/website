@@ -362,7 +362,7 @@ x_imagery:
   caption: >
     A caption sits below the image, in {typography.caption} in
     {colors.graphite} on white or {colors.white} on the hue, {colors.smoke} on black. Its words
-    come from the brand folder (see standards/copy.md).
+    come from the brand folder.
   forbidden:
     - "rounded corners, borders or shadows on an image"
     - "duotone, colour wash, blur or any tint of the hue over an image"

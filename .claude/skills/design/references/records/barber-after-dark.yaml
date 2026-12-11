@@ -279,7 +279,7 @@ x_imagery:
   caption: >
     Captions are optional and, when present, sit in {typography.caption} on the
     panel below the image. Its words come from the brand
-    folder (see standards/copy.md).
+    folder.
   forbidden:
     - "a square-cornered image inside a band (the hero alone meets the edges square)"
     - "overlaid text without a scrim behind it"
