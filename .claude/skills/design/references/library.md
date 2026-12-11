@@ -1,47 +1,52 @@
 # The design library
 
-Fourteen design systems, each built from a different idea of a site. A preview
-(`library/<id>.webp` beside this file) is the top of the system's reference
-page, built blind from its record on a real business, with the business
-swapped for a made-up one.
-Each id links to the system's record, `records/<id>.yaml`, in the shape of
-`design/system.yaml` (`authoring.md`): its own colour names plus the
-website's roles, its components, layout and rules. Read the record of a
-system you borrow from before writing the site's.
+Fourteen design systems. Each is a complete look for one kind of business:
+its colours, type, spacing and the way its sections are laid out.
 
-**Proven** means two blind builds from the system's record came out as the
-same design: the record alone is enough to reproduce the look.
+A design system is where a site starts. Pick the one closest to the
+business, then change what this business needs: its own colours, fonts,
+photographs and sections.
 
-| id | family | suits | the look in one line | preview |
-|---|---|---|---|---|
-| [`tally`](records/tally.yaml) (proven) | lead generation | trades, home services, local services, landing pages sold on trust to someone on a phone | checked one-line claims, photographs of the work, ratings and certifications each with its source's mark, a card beside the headline, one dark close | [tally](library/tally.webp) |
-| [`quiet`](records/quiet.yaml) (proven) | minimal | hardware, furniture, cosmetics, anything beautiful on its own (needs large, sharp photographs) | monochrome, one weight change, vast whitespace, nearly no rules; the product photograph does everything | [quiet](library/quiet.webp) |
-| [`plinth`](records/plinth.yaml) (proven) | neo-classical | jewellery, fine goods, galleries, heritage brands, a heritage restaurant | ivory ground, a refined serif, hairline gold rules, symmetry; restraint as the whole message | [plinth](library/plinth.webp) |
-| [`claret`](records/claret.yaml) (proven) | dark colour-field | restaurants, wine bars, supper clubs, evening hospitality | a deep claret room alternating with white bands, cream type on dark and claret on white, one blush band, food shown as round plates crossing band edges | [claret](library/claret.webp) |
-| [`vesper`](records/vesper.yaml) | after dark | barbershops, grooming, tattoo studios, cocktail bars | the shop's own low-lit photograph under a midnight wash, a centred serif, one frosted booking bar, gold for the action | [vesper](library/vesper.webp) |
-| [`folio`](records/folio.yaml) | editorial | magazines, newspapers, newsletters, any brand whose front page is a list of dated stories | a publication's front page: nameplate over a ruled dateline, the lead story under its photograph, columns split by thin rules, red kickers | [folio](library/folio.webp) |
-| [`terminal`](records/terminal.yaml) | dark developer | developer tools, CLIs, infrastructure, APIs | unlit green-grey glass with lit panels, the product's own screen recording in the head, mono for every number, the accent as phosphor | [terminal](library/terminal.webp) |
-| [`velocity`](records/velocity.yaml) | kinetic | gyms, boxing, martial arts, sports, events | ultramarine flooding whole bands, condensed italic headlines and huge numerals, an action photograph cut by a diagonal, a ticker | [velocity](library/velocity.webp) |
-| [`open`](records/open.yaml) | invitation | parks, venues, events, festivals, launches, communities | a full-screen landscape video with a short headline, then a white band that is the ask, then dated events in big numerals | [open](library/open.webp) |
-| [`bloom`](records/bloom.yaml) | soft light | yoga, pilates, barre, spas, wellness | the studio's own class under a blush gradient with deep plum words, a white class card beside it, a soft italic serif | [bloom](library/bloom.webp) |
-| [`vow`](records/vow.yaml) | album cover | wedding photographers, venues, planners, florists | one portrait photograph like an album cover, the names split above and below it in a large italic serif, sage and white bands | [vow](library/vow.webp) |
-| [`civic`](records/civic.yaml) | institutional | cities, counties, school districts, libraries, utilities | a navy header bar, a wide photograph of the place with a service counter over it listing the top tasks, dated rows for news and meetings | [civic](library/civic.webp) |
-| [`keystone`](records/keystone.yaml) | keynote | manufacturers, industrial technology, B2B, public companies | a split stage head, rounded photo tiles ending in "Learn more ›" links, one graphite band of huge figures, one blue | [keystone](library/keystone.webp) |
-| [`crest`](records/crest.yaml) | cinematic service | premium services whose best media is wide: tree care, roofing, landscaping, pools, remodelling | the work at full width (a landscape video or the widest photograph) under a dark fade with white words and a quote card; graphite bands broken by light ones | [crest](library/crest.webp) |
+Each design system has a name, and its files carry that name:
 
-## Showing them
+- `records/<name>.yaml` is the design system. Read it whole, then write the
+  site's `design/system.yaml` from it (`authoring.md`).
+- `library/<name>.webp` is a picture of the first screen of a homepage built
+  from it.
+- `library/<name>-page.webp` is a picture of a whole homepage built from it
+  for a made-up business. Six have one. The page is cut into three columns:
+  read down the left, then the middle, then the right. Look at it to see
+  how a full homepage can be laid out, section after section.
 
-When the owner wants to see directions, pick the few that fit the business
-(by what it sells, who buys and what material it has: a business with no
-wide photographs is not `crest` or `open`) and show those previews as one
-group, one line each:
+| Name | For | The look | Whole homepage |
+|---|---|---|---|
+| `home-services` | Roofers, plumbers, electricians, HVAC, cleaners, any local service sold on trust to someone on a phone | Checked one-line claims, photographs of the work, a quote card beside the headline, every rating with its source's mark | yes |
+| `outdoor-services` | Tree care, landscapers, pools, remodellers, roofers with a wide photograph or video of the work | The work at full width under a dark fade, white words, a quote card, graphite bands |  |
+| `restaurant-evening` | Restaurants, wine bars, supper clubs | A deep claret room with white bands, a large display serif, food on round plates |  |
+| `barber-after-dark` | Barbershops, grooming, tattoo studios, cocktail bars | The shop's own low-lit photograph under a midnight wash, a centred serif, one frosted booking bar, gold for the action |  |
+| `wellness-studio` | Yoga, pilates, barre, spas, wellness studios with a photograph or video of a class | A class under a blush gradient with plum words, a white class card, a soft italic serif | yes |
+| `gym-sports` | Gyms, boxing, martial arts, sports clubs | Ultramarine flooding whole bands, condensed italic headlines, huge numerals, an action photograph cut by a diagonal | yes |
+| `wedding` | Wedding photographers, venues, planners, florists with one strong portrait photograph | One portrait like an album cover, the headline split above and below it in a large italic serif, sage and white bands |  |
+| `venue-event` | Parks, venues, festivals, launches, communities with a wide video or photograph of the place | A full-screen landscape video with a short headline, a white signup band, dated events in big numerals |  |
+| `heritage-luxury` | Jewellers, fine goods, galleries, heritage brands, a heritage restaurant | Ivory ground, a refined serif, hairline gold rules, everything centred | yes |
+| `minimal-product` | Furniture, hardware, cosmetics, any product with large, sharp photographs | Monochrome, one typeface, vast white space, no rules or cards, the photograph does the work | yes |
+| `industrial-b2b` | Manufacturers, industrial technology, B2B companies, public companies | A split head with the product on a pale blue stage, rounded photo tiles, one graphite band of big figures, one blue | yes |
+| `developer-tool` | Developer tools, CLIs, APIs, infrastructure | Dark green-grey glass with lit panels, the product's own screen recording, mono for every number, amber for the action |  |
+| `publication` | Magazines, newspapers, newsletters, any front page of dated stories | A nameplate over a dateline, the lead story under its photograph, columns split by thin rules, red kickers |  |
+| `public-sector` | Cities, counties, school districts, libraries, utilities | A navy header, a wide photograph of the place, a white counter over it listing the top tasks, dated rows for news |  |
+
+## Showing a few
+
+When the owner wants to choose a direction, send the first-screen pictures
+of the two or three design systems that fit:
 
 ```bash
 python3 ~/tools/taskandtool.py create-deliverables --file - \
   --message "Starting points from the design library: tell me what you like in each" <<'EOF'
-[{"path": ".claude/skills/design/references/library/tally.webp", "title": "Tally: checked claims and proof for trust on a phone", "status": "info"},
- {"path": ".claude/skills/design/references/library/crest.webp", "title": "Crest: the work at full width under a dark fade", "status": "info"}]
+[{"path": ".claude/skills/design/references/library/home-services.webp", "title": "Home services: checked claims and proof for trust on a phone", "status": "info"},
+ {"path": ".claude/skills/design/references/library/outdoor-services.webp", "title": "Outdoor services: the work at full width under a dark fade", "status": "info"}]
 EOF
 ```
 
-The photographs in the previews are from Pexels and its photographers.
+The photographs in these pictures are stock, from Pexels and its
+photographers. A few in the whole homepages are generated.

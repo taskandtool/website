@@ -51,7 +51,9 @@ company with seven product lines, a guide and a guarantee is long, and should be
 material out makes the new site look less complete than the old one. Each line gives what the
 band holds, then when to include it.
 
-  hero        core      What they do, for whom, where; the primary action; the best line. A real
+  hero        core      What they do, for whom, where; the primary action; the best line, and under the
+                        headline the reasons to choose them (the warranty, the choices, who does the
+                        work, the price or terms). A real
                         photograph of the work when the business has one that can hold a hero.
   trust       core      Everything in public/proof.md except reviews, shown boldly: every logo,
                         ratings with platform and count, people, numbers.
@@ -75,11 +77,11 @@ band holds, then when to include it.
                         When: the people or the story are a reason to choose them.
   latest      optional  The newest posts or events, dated.
                         When: the brand publishes at least quarterly. A stale date costs trust.
-  contact     core      How to reach them, hours, and what happens after they get in touch.
+  contact     core      How to reach them, and their hours.
 </sections>
 
 <phrase>
-  - Headline or tagline: literal and specific about what the company does, unless the name says
+  - Headline: what the visitor gets, specific, with a number where there is one, unless the name says
     it. Clever lines that a stranger cannot repeat back fail.
   - Services are named, then described. A number is never the whole answer: fifteen towns is a
     heading for the list of fifteen.

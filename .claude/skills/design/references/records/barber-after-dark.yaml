@@ -1,9 +1,8 @@
-# Vesper: the chair after dark. Midnight, warm gold and one frosted booking bar, for places people
-# go after work: barbershops, grooming, tattoo studios, cocktail bars. Reworked 2026-09-24 from a
-# generic "luxury travel" glass system: glass is now the booking bar and the nav only, cool light
-# bands relieve the midnight, and the hero is the shop's own moody photograph (APX Barber Co).
-id: vesper
-title: Vesper
+# barber-after-dark: the chair after dark. Midnight, warm gold and one frosted booking bar, for places people
+# go after work: barbershops, grooming, tattoo studios, cocktail bars. Glass is the booking bar and the
+# nav only, cool light bands relieve the midnight, and the hero is the shop's own moody photograph.
+id: barber-after-dark
+title: Barber after dark
 summary: >
   A midnight system for places people go after dark: a moody full-bleed photograph under an
   even midnight wash, a centred high-contrast serif, one frosted booking bar, warm gold reserved
@@ -112,7 +111,7 @@ tokens:
     wide: "{containers.content}"
 sections:
   overview: >
-    Vesper is a room after dark with the lights low. The head is the shop's own photograph under
+    This system is a room after dark with the lights low. The head is the shop's own photograph under
     an even {colors.midnight} wash; the ground is {colors.midnight}, and cards on it are solid
     {colors.veil} panels at 24px with a one-pixel lit top edge. Frosted glass (a backdrop blur) is
     kept for two things only: the booking bar in the head and the floating nav. Cool
@@ -266,7 +265,7 @@ x_invariants:
 
 # The DESIGN.md spec has no imagery section and no imagery tokens, so this is
 # ours. Without it a design system says nothing about pictures and the model
-# defaults to none, which is exactly what happened on the first run.
+# defaults to none.
 x_imagery:
   role: >
     Atmospheric and structural. Imagery carries the hour and the weather; it is
@@ -275,11 +274,11 @@ x_imagery:
   treatment: >
     The hero's photograph is full-bleed under an even {colors.midnight} wash (55%, 70% in the
     lower third) so its words hold 7:1. Inside bands, photographs sit in solid panels or on the
-    ground at {rounded.panel}, object-cover, with no scrim.
+    ground at {rounded.panel}, object-cover.
   aspect_ratios: ["16/9", "3/2", "1/1", "4/5"]
   caption: >
     Captions are optional and, when present, sit in {typography.caption} on the
-    panel below the image, never overlaid. Its words come from the brand
+    panel below the image. Its words come from the brand
     folder (see standards/copy.md).
   forbidden:
     - "a square-cornered image inside a band (the hero alone meets the edges square)"
@@ -290,11 +289,11 @@ x_imagery:
   no_assets_supplied: >
     If the brief supplies no images, do NOT invent placeholder <img> paths.
     Build the hero on the {colors.midnight} ground with the centred words and the booking bar
-    alone; vesper is at its best with the room's own photograph, and a brand without one
+    alone; this system is at its best with the room's own photograph, and a brand without one
     likely suits another system.
 
 # How this system emphasises ONE figure. The renderer reads this; it must never
-# hardcode a token name, because tokens are per-system. Vesper has no brass and
+# hardcode a token name, because tokens are per-system. This system has no brass and
 # gold is locked to the action, so emphasis is carried by depth.
 x_emphasis:
   device: "the raised depth step: `bg-veil-high` panel at `text-section`"
@@ -302,12 +301,11 @@ x_emphasis:
   why: "Gold is reserved for the action, so emphasis must come from layering, not colour."
 
 x_motion:
-  principle: "One orchestrated entrance on the head and one signature: the booking bar set down last. Nothing else moves; no band below the head animates, on load or on scroll."
+  principle: "An orchestrated entrance on the head, and the signature: the booking bar set down last."
   entrance: "On load, the head's headline, lead and booking bar each rise 12px and fade in from transparent over 700ms ease-out, staggered 0, 120 and 240ms."
-  signature: "The frosted booking bar arrives last, settling under the words 240ms after the headline, so the first screen comes to rest on the choice it asks for. Hover never moves anything: the gold pill only deepens to {colors.primary-deep} with {colors.pearl} text."
-  scroll: "Nothing arrives on scroll; every band below the head is still."
+  signature: "The frosted booking bar arrives last, settling under the words 240ms after the headline, so the first screen comes to rest on the choice it asks for. On hover the gold pill deepens to {colors.primary-deep} with {colors.pearl} text."
   reduced: "Under prefers-reduced-motion nothing moves and nothing is hidden; the head is at rest from the first frame, and with script off the page is complete."
-  mechanism: "CSS only: the template's data-rise (the first screen) and data-reveal (a later band) in styles/input.css."
+  mechanism: "The template's data-rise and data-reveal (styles/input.css, static/motion.js)."
 
 # How any band of any page is laid out in this system.
 # Look only: never a page type, never what content goes where. The layout and

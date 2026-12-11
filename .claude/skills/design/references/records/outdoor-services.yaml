@@ -1,13 +1,11 @@
-# Crest: premium services. The work, seen large. A service business sells what it does to a place,
+# outdoor-services: premium services. The work, seen large. A service business sells what it does to a place,
 # and the best proof is a picture of it: so the page opens on the work at full width (a muted
 # looping video when the brand has a good landscape one, otherwise its widest photograph), with a
 # dark fade from the left that carries white words, and a white quote card on the right. Below,
 # deep graphite bands alternate with light ones, and wide photographs run edge to edge between
-# them. One strong grotesk, Archivo, set large and short. Built to the
-# 2026-09-24 direction: full-bleed visuals, darker grounds where possible, lighter bands for
-# contrast, a form beside the promise.
-id: crest
-title: Crest
+# them. One strong grotesk, Archivo, set large and short.
+id: outdoor-services
+title: Outdoor services
 summary: >
   A premium-services system: the hero is the work at full width (a looping video or the widest
   photograph) under a dark fade from the left that carries white words, with a white quote card
@@ -121,7 +119,7 @@ tokens:
     wide: "{containers.content}"
 sections:
   overview: >
-    Crest shows the work first and large. The head is the work at full viewport width: a muted
+    This system shows the work first and large. The head is the work at full viewport width: a muted
     looping landscape video when the brand has a good one, otherwise its widest sharp
     photograph. A dark fade rises from the left edge ({colors.graphite} at 90% held flat across the words' columns, about 50% of the width,
     then to transparent by about 70%), and on it the headline and lead sit in {colors.white} and
@@ -141,7 +139,7 @@ sections:
     the primary button under {colors.graphite} text and colours the check marks; it is the brand's
     slot. {colors.line} and {colors.line-dark} are hairlines inside a band only.
 
-    With the brand's own colour: the brand's colour fills the action and the check marks; it must carry {colors.graphite} text at 4.5:1, so a light or bright brand colour works directly, and a dark one (a deep green, a navy) cannot fill the button. For a dark brand colour, keep the amber action and use the brand colour nowhere, or pick tally.
+    With the brand's own colour: the brand's colour fills the action and the check marks; it must carry {colors.graphite} text at 4.5:1, so a light or bright brand colour works directly, and a dark one (a deep green, a navy) cannot fill the button. For a dark brand colour, keep the amber action and use the brand colour nowhere, or pick home-services.
   typography: >
     Archivo throughout. {typography.display} at 88px for the head, stepping to
     {typography.section} at 64px between 768px and 1279px and {typography.display-md} at 44px
@@ -186,11 +184,11 @@ sections:
         why: "Dark reads premium but tires the eye; the light bands are relief, and platform marks and review text read best on light."
     dont:
       - rule: "Don't frost the quote card or put the whole frame under a scrim."
-        why: "Frosted glass is vesper's device and the generated-page default; a full scrim greys the work the page exists to show."
+        why: "Frosted glass is barber-after-dark's device and the generated-page default; a full scrim greys the work the page exists to show."
       - rule: "Don't run a portrait or captioned social clip as the head video."
         why: "A letterboxed or soft head is the first thing the reader sees and says the opposite of premium."
       - rule: "Don't use a beige or cream ground."
-        why: "Warm off-white is the most crowded ground and the generated default; crest's light band is a cool grey."
+        why: "Warm off-white is the most crowded ground and the generated default; this system's light band is a cool grey."
   responsive_behavior: >
     Below 768px the head keeps the media full width at about 70vh with the fade rising from the
     bottom instead of the left; the words sit on it in {typography.display-md}, and the quote
@@ -199,8 +197,8 @@ sections:
     at 4/3. A head video still plays on a phone, muted and inline; under reduced motion it shows
     its poster frame.
   known_gaps: >
-    A brand with no landscape video and no wide photograph cannot carry crest's
-    head; use tally. Autoplaying video needs a visible pause control (WCAG 2.2.2), a poster
+    A brand with no landscape video and no wide photograph cannot carry this system's
+    head; use home-services. Autoplaying video needs a visible pause control (WCAG 2.2.2), a poster
     frame, and a file under about 10MB. No icon set: checks are the one glyph.
 
 # Component recipes, by part: not compiled into the theme; read them with sections.components.
@@ -291,15 +289,14 @@ x_invariants:
 x_imagery:
   role: >
     The pictures are the page. The head is the work at full viewport width, and wide photographs
-    break the page between bands. Crest wants many photographs and fewer words.
+    break the page between bands. This system wants many photographs and fewer words.
   density: "a head video or photograph always; a full-width photo break every two or three bands; a photograph per item wherever the brief gives one"
   treatment: >
     Head: a landscape video at 720p or better, muted, looping, inline, with its poster frame and
     a small pause button at the bottom right; otherwise the widest photograph
     wide, object-cover, full viewport width, square to the edges. A fade over it:
     {colors.graphite} at 90% held flat from the left edge to about 50% of the width, then to transparent by about 70% (from the
-    bottom on a phone). Photo breaks: full width, 16/9 or 21/9, square edges, object-cover, no
-    text, no fade. Inside a band: photographs at {rounded.card}, 4/3 or 3/2.
+    bottom on a phone). Photo breaks: full width, 16/9 or 21/9, square edges, object-cover. Inside a band: photographs at {rounded.card}, 4/3 or 3/2.
   aspect_ratios: ["16/9", "21/9", "4/3", "3/2", "1/1"]
   caption: >
     Optional, {typography.caption}, {spacing.step-sm} under a photograph inside a band: the job and
@@ -307,10 +304,9 @@ x_imagery:
   forbidden:
     - "a portrait or letterboxed social clip as the head video"
     - "a scrim over the whole frame, or a frosted card"
-    - "text on a photo break"
   no_assets_supplied: >
-    With no landscape video and no photograph wide enough for the head, crest is the wrong
-    system; the page should use tally. Inside bands, items without photographs are set as
+    With no landscape video and no photograph wide enough for the head, this is the wrong
+    system; the page should use home-services. Inside bands, items without photographs are set as
     checked rows.
 
 x_emphasis:
@@ -319,12 +315,12 @@ x_emphasis:
   why: "A big number beside a big photograph reads as a fact about the work, not a statistic."
 
 x_motion:
-  principle: "The media moves; the page mostly doesn't. One entrance, and the head video is the signature."
+  principle: "The media moves. An entrance on the head, and the head video is the signature."
   entrance: "On load the head's media fades in from {colors.graphite} over 900ms; the headline and lead rise 20px and fade in, 0 and 150ms after; the quote card rises 32px and fades in 300ms after."
   signature: "The head video loops, muted. A photo break settles as it enters: from 1.06 scale to 1.00 over 1400ms ease-out, once."
-  scroll: "Only photo breaks animate on scroll; bands of words do not."
+  scroll: "Photo breaks settle as they enter."
   reduced: "Under prefers-reduced-motion the video shows its poster and does not play, nothing scales, nothing is hidden; with script off the page is complete."
-  mechanism: "CSS only: the template's data-rise (the first screen) and data-reveal (a later band) in styles/input.css; a short script lets the video's pause button toggle play and its label."
+  mechanism: "The template's data-rise and data-reveal (styles/input.css, static/motion.js); a short script lets the video's pause button toggle play and its label."
 
 x_layout:
   measure:
@@ -347,7 +343,7 @@ x_layout:
     retrieval: { head: plain, type: "{typography.section} title, {typography.title} group heads, {typography.copy} rows", rhythm: "one step denser: section {spacing.step-lg}; what the reader came for starts on the first screen, on {colors.paper}; no photo breaks before it" }
     reading: { head: plain, type: "{typography.section} title, {typography.copy} at measure.reading, {typography.title} subheads", rhythm: "one column of 7 on 3–9, on {colors.paper}; a wide photograph between sections at full container width" }
   head:
-    statement: "Full viewport width, at least 760px tall on desktop (about 70vh on a phone): the media (a muted looping landscape video with its poster and a pause button at the bottom right, or the widest photograph) object-cover, square to the edges, under a fade of {colors.graphite} at 90% held flat from the left edge to about 50% of the width (under all the words), then to transparent by about 70%. The media needs its subject on the right half (its focal point on the right in brand/images.md, or a wide scene), since the left half goes under the fade. On it, columns 1–7: the headline in {typography.display} {colors.white} (two or three lines); a headline over about eight words steps down to {typography.section} so it holds to four or five lines (a longer headline is a copy problem for the brief, not a layout one), a {typography.lede} {colors.stone} lead {spacing.step-md} below, then up to three checks in {typography.label} {colors.white} with {colors.primary} ticks. Columns 8–12: the {colors.white} quote card at {rounded.card}, vertically centred on the headline block (not dropped to the band's foot), holding the form (or the action and the phone). Below 768px the fade rises from the bottom, the words sit on the media, and the card follows beneath on {colors.graphite}. With no landscape video and no wide photograph: the band is solid {colors.graphite} at the same height with no fade, the words on columns 1–7 and the quote card on 8–12 exactly as above, and the widest photograph the brief has runs at full container width in the band beneath, as a photo break; with none at all the band beneath is the first {colors.paper} band. That is the head's fallback for one page; a brand with no wide media anywhere belongs in tally."
+    statement: "Full viewport width, at least 760px tall on desktop (about 70vh on a phone): the media (a muted looping landscape video with its poster and a pause button at the bottom right, or the widest photograph) object-cover, square to the edges, under a fade of {colors.graphite} at 90% held flat from the left edge to about 50% of the width (under all the words), then to transparent by about 70%. The media needs its subject on the right half (its focal point on the right in brand/images.md, or a wide scene), since the left half goes under the fade. On it, columns 1–7: the headline in {typography.display} {colors.white} (two or three lines); a headline over about eight words steps down to {typography.section} so it holds to four or five lines (a longer headline is a copy problem for the brief, not a layout one), a {typography.lede} {colors.stone} lead {spacing.step-md} below, then up to three checks in {typography.label} {colors.white} with {colors.primary} ticks. Columns 8–12: the {colors.white} quote card at {rounded.card}, vertically centred on the headline block (not dropped to the band's foot), holding the form (or the action and the phone). Below 768px the fade rises from the bottom, the words sit on the media, and the card follows beneath on {colors.graphite}. With no landscape video and no wide photograph: the band is solid {colors.graphite} at the same height with no fade, the words on columns 1–7 and the quote card on 8–12 exactly as above, and the widest photograph the brief has runs at full container width in the band beneath, as a photo break; with none at all the band beneath is the first {colors.paper} band. That is the head's fallback for one page; a brand with no wide media anywhere belongs in home-services."
     plain: "A {colors.graphite} band: the title in {typography.section} {colors.paper} on columns 1–8, one {typography.lede} {colors.stone} line under it; a wide photograph beneath at full container width when the brief gives one; the first band starts {spacing.step-lg} below."
   hosted_player: "When the brand's head video is a hosted player (Vimeo or YouTube, embeddable, landscape), use it the way the brand does, never downloaded: an iframe of the recorded embed URL (background mode: muted, looping, no controls) with a title, in the head's frame (the frame carries the utility `media-frame`) with the utility `media-cover` (it fills the frame like object-cover), over its thumbnail as the poster image; the pause button drives it through the provider's player API (https://player.vimeo.com/api/player.js for Vimeo); under reduced motion the iframe is not added and the poster stays."
   close: "A {colors.graphite} band: a 7/5 split, the heading in {typography.heading-lg} {colors.paper} and one {typography.lede} {colors.stone} line on the left, and on the right the {colors.white} quote card again, the form itself, never a button back to the top. The footer follows on {colors.graphite}."
@@ -367,6 +363,6 @@ x_layout:
   focal: "The head's media leads the page. In each band one thing leads: the photograph, or the heading when there is none. The {colors.primary} button is the only strong colour on screen besides the pictures."
   never:
     - "a beige or cream ground: the light band is a cool grey"
-    - "text on a photo break, or a scrim over the whole head"
+    - "a scrim over the whole head"
     - "a frosted or glass card"
     - "more than two dark bands in a row without a photo break or a light band"

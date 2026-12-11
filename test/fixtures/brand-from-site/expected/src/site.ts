@@ -14,10 +14,14 @@ export interface Page {
   title: string;
   /** The meta description. Keep it a real sentence about this page. */
   description: string;
+  /** The picture a link to this page shows when shared: a path under static/, 1200x630. */
+  image?: string;
   /** JSON-LD objects for this page, from src/content.ts builders. */
   jsonLd?: object[];
   /** false: no canonical link (a page at one visitor's address, like a booking's manage link). */
   canonical?: boolean;
+  /** false: no menu links in the header (a landing page, which has one action). */
+  menu?: boolean;
 }
 
 const business = content.facts.business ?? {};

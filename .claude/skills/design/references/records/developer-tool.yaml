@@ -2,8 +2,8 @@
 # P3 amber phosphor, not acid green; every number is set in the monospace and
 # every sentence in the sans; the statement head is a panel beside the statement
 # rather than a headline over a photograph.
-id: terminal
-title: Terminal
+id: developer-tool
+title: Developer tool
 summary: >
   A phosphor-screen system: dark green-grey glass for the ground, a lit raster
   panel for content, amber phosphor reserved for the action and the on state,
@@ -115,7 +115,7 @@ tokens:
     wide: "{containers.content}"
 sections:
   overview: >
-    Terminal reads as an instrument, not a brochure. The ground is
+    This system reads as an instrument, not a brochure. The ground is
     {colors.glass}, the green-grey of an unlit cathode-ray screen; it is not
     black and must not be darkened towards black. Content sits on panels in
     {colors.raster}, the lit area of the screen, and a panel opens with a
@@ -165,7 +165,7 @@ sections:
   elevation_and_depth: >
     Two tones and a hairline. {colors.glass} is the ground, {colors.raster} is
     the panel, {colors.scanline} is the edge. No box-shadow, no backdrop blur,
-    no gradient, no translucent fill. If something must come forward, it gets
+    no translucent fill. If something must come forward, it gets
     a {colors.scanline} border and sits on {colors.raster}; if it must recede,
     it sits on {colors.glass}. There is no third step and none should be
     invented.
@@ -207,7 +207,7 @@ sections:
         why: "The green-grey ground is the one thing separating this from the generic near-black developer page; a neutral black under it flattens the whole system to that default."
       - rule: "Don't use any green, cyan or vermilion accent, or a second chromatic colour."
         why: "Near-black with acid green is the named default for this family; amber is the deliberate alternative, and a second hue would turn a single instrument reading into a colour scheme."
-      - rule: "Don't apply a box-shadow, backdrop blur, gradient or translucent fill."
+      - rule: "Don't apply a box-shadow, backdrop blur or translucent fill."
         why: "Depth here is two tones and a hairline; any of these adds a third depth cue the system does not have and makes the panels read as cards."
       - rule: "Don't set a heading, label or button in capitals, and don't prefix a heading with a tracked-out label."
         why: "The status bar already does that job with real information; a capitalised label above it is decoration and the commonest generated-page tell."
@@ -229,7 +229,7 @@ sections:
     {colors.primary} against {colors.scanline}; a single-series chart may use
     them, a multi-series chart should ask. Spline Sans and Spline Sans Mono
     are on Google Fonts; the fallback stacks are system-ui and ui-monospace
-    respectively and are not tuned. Motion is deliberately limited to the
+    respectively and are not tuned. The defined motion is the
     150ms hover inversion; no entrance animation is defined.
 
 # Component recipes, by part: not compiled into the theme; read them with sections.components.
@@ -340,7 +340,7 @@ x_invariants:
     - "The ground is {colors.glass}. No #000, no neutral near-black, no darkening."
     - "One chromatic colour: {colors.primary}. No green, cyan or red anywhere."
     - "Every number and control label is in Spline Sans Mono; every sentence is in Spline Sans."
-    - "No box-shadow, backdrop blur, gradient or translucent fill."
+    - "No box-shadow, backdrop blur or translucent fill."
     - "Radii are cell (3px) or square (0px) only. No pill."
     - "A status bar carries only the brief's words, a heading or a stated fact; with neither, it is omitted."
   accessible:
@@ -358,10 +358,10 @@ x_imagery:
     panel like a readout, edge to edge, with its caption row beneath. It never carries a headline. Only
     the head's recording plays; any other recording on the page shows its first frame and plays on
     hover or focus, with a control, so a page of ten tools is not ten moving screens.
-  density: "one image per content section where supplied; a statement head pairs its image with a panel rather than putting text on it"
+  density: "one image per content section where supplied; a statement head pairs its image with a panel"
   treatment: >
-    Square corners, no rounding, no border radius, no overlay, no scrim, no
-    tint, no text on top. An image fills its panel edge to edge and, when it
+    Square corners, no rounding, no border radius, no
+    tint. An image fills its panel edge to edge and, when it
     has a caption, is followed by a caption row in {typography.caption} on
     {colors.raster}. Images
     are separated from other panels by the same {colors.scanline} hairline.
@@ -372,10 +372,8 @@ x_imagery:
     one. Its words come from the brand folder (see standards/copy.md).
   accepts: [screenshot]   # a capture of the product's own interface is this system's material, not a defect
   forbidden:
-    - "text or headings overlaid on a photograph"
-    - "a scrim, gradient, tint, duotone or filter"
+    - "a tint, duotone or filter"
     - "rounded corners, shadows or drop-borders on an image"
-    - "a photograph used as a section background"
   no_assets_supplied: >
     If the brief supplies no images, do NOT invent placeholder <img> paths.
     Let the panels, tables and figures carry the visual weight; no empty
@@ -465,7 +463,6 @@ x_layout:
       counts: "1–6: hairline rows at 7 columns. 7+: a table at 12 (title, line, date). With images: 5/7 rows, the capture at 3/2 on the five."
   focal: "Each band leads with its status bar and its heading in {typography.section}; the working panel (table, readout, form) is the largest object after it; {colors.primary} marks at most the one action and the one figure, so the eye's second stop is amber and its third is data."
   never:
-    - "Put a statement over a photograph, or open a band on a full-width image with text on it."
     - "Leave the five of a 7/5 split as an empty panel. With nothing for it, the text takes 8 and the band runs single-column."
     - "Reflow a table into cards on a narrow screen; it scrolls inside its panel."
     - "Set a gallery as a grid of equal square thumbnails."
@@ -477,8 +474,7 @@ x_layout:
 
 x_motion:
   principle: "A screen that is on: the head's recording plays; everything else waits to be touched."
-  entrance: "None beyond the recording: the page is there when it loads."
+  entrance: "The recording starts; the page is there when it loads."
   signature: "The status bar's block cursor blinks at 1s in {colors.primary} beside the program name, and stops when the recording is paused; a capture's own recording plays while it is hovered or focused."
-  scroll: "Nothing arrives on scroll."
   reduced: "Under prefers-reduced-motion no recording autoplays (the poster shows, with a play control) and the cursor is still."
-  mechanism: "HTML video with muted, loop, playsinline and a poster; a short script for the play/pause controls, hover play and the cursor blink (a data attribute toggled every 500ms, stopped with the recording); no <style> block, no keyframes."
+  mechanism: "HTML video with muted, loop, playsinline and a poster; a short script for the play/pause controls, hover play and the cursor blink (a data attribute toggled every 500ms, stopped with the recording); no <style> block."

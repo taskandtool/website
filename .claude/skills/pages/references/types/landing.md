@@ -2,7 +2,7 @@
 
 <job>
 One reader, arriving from one ad, email or search, and one action. The reader has just clicked a
-promise and doubts two things: is this what I clicked for, and what's the catch. Every band either
+promise and asks one thing: is this what I clicked for. Every band either
 keeps that promise or removes a reason not to act. A catalogue of everything the company does is
 the commonest way to fail.
 </job>
@@ -24,7 +24,7 @@ What the owner asked for gives direction, never a fact.
   price       real prices, ranges, or prices for typical jobs
   proof       ratings with platform and count, named reviews, licences, certifications,
               awards, the team, job photographs, customer photographs
-  objections  answers to "what's the catch": cost, insurance, disruption, trust, timing
+  objections  what buyers ask before they book: cost, insurance, how long, who comes
   options     choices the reader makes (types, tiers); never the company's credentials
 
 An item that serves another audience is not in the inventory at all.
@@ -51,27 +51,15 @@ An item that serves another audience is not in the inventory at all.
 <sections>
 "Costly" means an expensive or hard-to-reverse decision.
 
-  hero          core      The promise, kept: headline, subtext, a few checks, the action. Who the
-                          company is and where it works are visible here.
+  hero          core      The promise, kept, on the first screen of a phone and a laptop: the
+                          rating, the headline, what they get as a few checks, and the first
+                          question or the form. Who the company is and where it works are
+                          visible here.
   proof strip   core      Front and centre, directly under the hero: the ratings the brand holds,
                           each with its platform's own icon (Google,
                           Facebook) and the count, then the certification, manufacturer and
                           membership logos as the logos themselves. When there are no ratings,
                           the band is a NEED, not filler.
-  what you get  core      The features, each titled as what the reader gets, with its benefits
-                          beneath as checks. Prefer one photograph per feature, showing that
-                          feature. Features the brand has no photograph for go in a second
-                          band of their own: a title and a one-line subtitle each.
-  guarantees    optional  The promises the company stands behind (warranty, satisfaction, price,
-                          clean-up, timing), each a check with its terms as the brand states them.
-                          When: the brand states any. Core for costly decisions.
-  price         optional  Prices, ranges or typical-job prices, with units.
-                          When: the brand has them. Price beats silence.
-  options       optional  The choices the reader makes (types, materials, tiers), each framed by
-                          what it is good for. When: the reader must choose before acting.
-  included      optional  The concrete list of what the reader receives, each item a check, with
-                          a photograph of the item or the step where the brand has one.
-                          When: the decision is costly, or "what exactly do I get" is the doubt.
   reviews       core      Several named, on-audience reviews together. Each carries its source's
                           square icon (Google's G, Facebook's f) and its star rating as star
                           graphics, and a review that came with the customer's own photograph is
@@ -82,6 +70,20 @@ An item that serves another audience is not in the inventory at all.
                           for your neighbours"), each captioned with the job and the place. Best
                           from reviews and the Google profile, where a customer can be named.
                           When: the brand has job photographs. Near-core for trades.
+  what you get  core      The features, each titled as what the reader gets, with its benefits
+                          beneath as checks. Prefer one photograph per feature, showing that
+                          feature. Features the brand has no photograph for go in a second
+                          band of their own: a title and a one-line subtitle each.
+  guarantees    core      The promises the company stands behind (warranty, satisfaction, price,
+                          clean-up, timing), each a check with its terms as the brand states them.
+                          With none stated, the band is a NEED.
+  price         optional  Prices, ranges or typical-job prices, with units.
+                          When: the brand has them. Price beats silence.
+  options       optional  The choices the reader makes (types, materials, tiers), each framed by
+                          what it is good for. When: the reader must choose before acting.
+  included      optional  The concrete list of what the reader receives, each item a check, with
+                          a photograph of the item or the step where the brand has one.
+                          When: the decision is costly, or "what exactly do I get" is the doubt.
   objections    optional  Money, insurance, disruption, trust, timing: whichever this reader holds,
                           answered from the company's own text. When: the decision is costly.
   credentials   optional  What a certification or programme means for the reader (a manufacturer
@@ -94,27 +96,25 @@ An item that serves another audience is not in the inventory at all.
   area          optional  The places, named. When: the business travels to customers.
   close         core      The last chance to act, with the action itself on screen.
   footer        core      The company's name, address and phone, and every contractor licence
-                          number, always, as text, when the work is licensed. Nothing that
-                          leads away from the page.
+                          number, always, as text, when the work is licensed; the areas
+                          served; the privacy and terms pages.
 
 Build a lander from features, benefits, guarantees and proof, and show more than you tell:
 photographs of the work and of what the reader gets, checks rather than paragraphs. The proof bands
 (proof strip, reviews, work) go on the page whatever the design system. The system sets how they
 look, not whether they appear.
 
-When the action is a form (a quote, a booking), the form is on the first screen, beside the promise.
-Where the action repeats further down, repeat the form itself, never a button that scrolls back to
-it. A reader is convinced where they are; sending them back up adds a decision and loses their
-place. Ask one choice per step. On a phone, when the brand has a phone
-number, the action and the number can stay reachable at the foot of the screen.
+When the action is a form (a quote, a booking), its first question is on the first screen, beside
+the promise: an easy one about their job, never name or phone. One question a step, contact details
+last, four or five steps at most. Repeat the button to the form down the page. On a phone, when the
+brand has a phone number, the action and the number can stay reachable at the foot of the screen.
 
 A form is on the page only when the brief gives its fields and where it sends. Without them the
 action is a button to the brand's own form (the booking or quote link the crawl found), and the
 missing form is a NEED. Never make up a form: it submits nowhere and loses the lead.
 
-Beside every form: what happens after it is sent (who replies, how soon), when the brand says.
 Keep the form fields that describe the reader's job; cut the administrative ones.
-Remove links that lead away from the action. Keep who the company is, its phone and address,
+The page has no menu (`menu: false` on its `page`): nothing to wander off to. Keep who the company is, its phone and address,
 and cost information: removing them costs trust and ad quality.
 </sections>
 

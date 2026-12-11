@@ -7,17 +7,25 @@ repository is the app: the site, its skills in `.claude/skills/`, and
 
 Which skill to read, by what the owner asks:
 
-- "build me a homepage", "build my site", "redesign my site", a link to their
-  business: `new-site` (a new site, homepage first, even when they have one)
+- "build me a site", "build me a homepage", "redesign my site", "copy this
+  site", "I like this site", "an example site for a roofer", a link to
+  their business: `new-site` (builds from their site, a site they like, or
+  the design library)
 - "change the look", "it looks generic", colours, fonts, a new logo: `design`
-- a new page, the page plan, what a page should say, a page's code: `pages`
+- a new page, "a landing page for this offer", the page plan, what a page should say, a page's code: `pages`
 - words and headlines: `writing`; the tells of generated text: `tropes`
 - facts about the business (hours, phone, a new service), a crawl, a
   document, photos or logos sent in chat (`uploads/`): `brand`
 - a blog post: the website skill's `references/posts.md`, with `writing`
+- "write me ads", "a set to test", "new creatives for this page", ad ideas
+  or angles: `ads`; competitors, customers' words: `research`
+- "a post", "a caption", "this week's posts", a carousel, a weekly post:
+  `social-post`
+- a generated picture: `images`
 - "help us rank for …": the website skill's `references/seo.md` ("Ranking for a search")
-- "migrate", "move", "clone" or "rebuild" a site they have, keeping its pages
-  and URLs: `migrate-site`
+- "bring my site over", "get my content from my site", "move my site here
+  and keep every page": `migrate-site` (reads their site into the notes;
+  `new-site` then builds)
 - "is it ready to go live": the website skill's checklist before each
   deploy; going live on their domain and the site audit: its
   `references/launch.md`
@@ -37,7 +45,7 @@ writing a checker of your own. Each prints what it did and what to read next.
 The machine's one browser is tt-crawl's; install no other.
 
 ```bash
-npm run brand-from-site -- <url>  # a first homepage's start (a minute): their facts, logo, photos, colours, fonts
+npm run brand-from-site -- <url>  # reads their site (a minute): their facts, logo, photos, colours, fonts
                                   # and proof into the notes and the record; prints what it wrote and what to read next
 npm run list-parts                # what a page is built from: components, classes, facts, photos; read it, not the source
 npm run check [-- /path]          # is anything wrong: builds, then checks every area and lists every finding at once
@@ -82,6 +90,14 @@ its source (the note, the brief or the page).
   skills and is this app's code to change.
 - `site-map.md` the page plan; `raw/` a crawled site; `static/` files served
   as they are.
+- `creatives/YYYY-MM-DD-<slug>/` one ad or social post per folder. An ad's
+  facts come from the notes in `public/`. The owner's photos are in
+  `brand/images.md` and `uploads/`.
+  ```bash
+  python3 .claude/skills/social-post/social_mockup.py <folder> […]  # what the feed shows; --send "<line>" makes each a deliverable for the owner
+  ```
+- A page's share image goes in `static/images/share/` and is named as the
+  page's `image:` (`src/pages/*.tsx`).
 
 ## The loop
 
@@ -102,4 +118,5 @@ its source (the note, the brief or the page).
   markup, and no classes of the site's own in `styles/` (`check:design`).
 - Real content only. No invented customers, quotes, numbers, awards, or
   prices; leave it out and add a `NEED:` line for the owner when the material does not exist yet.
+  Made-up facts only when the owner asks for them (the `brand` skill's rules).
   `check:copy` fails on a number or quote the notes do not hold.

@@ -1,11 +1,10 @@
-# Vow: the album. For weddings (venues, photographers, planners, florists): the page opens like an
+# wedding: the album. For weddings (venues, photographers, planners, florists): the page opens like an
 # album cover, one tall portrait photograph front and centre on pure white, with a huge italic
 # high-contrast serif headline split around it, one line above and one below. Below, tall
 # photographs in staggered pairs, a cool sage relief band, deep olive ink, no rules and no gold.
-# Distinct from plinth (ivory, gold hairlines, framed plates) and bloom (pink). Built 2026-09-25 on
-# Hunter Ryan Photo.
-id: vow
-title: Vow
+# Distinct from heritage-luxury (ivory, gold hairlines, framed plates) and wellness-studio (pink).
+id: wedding
+title: Wedding
 summary: >
   A wedding system: an album-cover hero (one tall portrait photograph centred on pure white, a huge
   italic Bodoni headline split above and below it), tall photographs in staggered pairs, a cool sage
@@ -111,7 +110,7 @@ tokens:
     wide: "{containers.content}"
 sections:
   overview: >
-    Vow is an album. The first screen is its cover: one tall portrait photograph centred on
+    This system is an album. The first screen is its cover: one tall portrait photograph centred on
     {colors.white}, the headline split around it in {typography.display} italic Bodoni, its first
     line above the picture and its second below, so the words frame the photograph and never sit
     on it. Inside, photographs come in tall staggered pairs like facing pages; text is
@@ -160,23 +159,21 @@ sections:
       - rule: "Spend {colors.primary} on the one pill per band and nowhere else."
         why: "It is the only colour on the page that is not a photograph's, so wherever it appears is where the eye looks for the inquiry."
     dont:
-      - rule: "Don't put words on a photograph or lay a scrim over one."
-        why: "A scrim greys the picture the couple is buying; the words framing it from outside are the cover."
       - rule: "Don't frame a photograph with a rule, border or gold line."
-        why: "Gold hairlines and framed plates are plinth's device; here the white space around the photograph is the frame."
+        why: "Gold hairlines and framed plates are heritage-luxury's device; here the white space around the photograph is the frame."
       - rule: "Don't divide bands with a rule."
         why: "Bands are separated by space and the one sage ground; a rule brings back the structure an album turns its pages without."
       - rule: "Don't round a photograph past {rounded.soft}."
         why: "Album prints are cut square or nearly so; a softer corner makes the photograph a social tile."
       - rule: "Don't use a beige, cream or pink ground."
-        why: "Beige is the generated default and pink is bloom's; vow is white and cool sage."
+        why: "Beige is the generated default and pink is wellness-studio's; this system is white and cool sage."
   responsive_behavior: >
     Below 768px the cover keeps its order (first line, photograph, second line, action) with the
     headline at {typography.display-md} and the photograph full width minus margins at 4/5. Pairs
     stack, keeping their stagger as a small offset. Bands go to one column with 20px margins;
     section padding {spacing.step-xl} → {spacing.step-lg}.
   known_gaps: >
-    A brand with no strong portrait photograph cannot carry vow's cover; use quiet or plinth.
+    A brand with no strong portrait photograph cannot carry this system's cover; use minimal-product or heritage-luxury.
     Landscape photographs sit as single wide frames between pairs. No icon set.
 
 # Component recipes, by part: not compiled into the theme; read them with sections.components.
@@ -232,7 +229,6 @@ x_invariants:
     - "{colors.white} and {colors.sage} grounds; {colors.olive} text; {colors.primary} only on the button."
   accessible:
     - "{colors.olive} on {colors.white} 12.6:1, on {colors.sage} 11.0:1; {colors.white} on {colors.primary} 9.2:1."
-    - "No text sits on a photograph anywhere."
     - "Inputs 52px with visible labels; every control 48px or more."
 
 x_imagery:
@@ -242,7 +238,7 @@ x_imagery:
   density: "the cover always; a pair or a single wide frame in most bands"
   treatment: >
     Cover: a portrait photograph (4/5 or 2/3), sharp, one clear subject (the
-    couple, a bride), centred on columns 4–9, square-cornered, object-cover, no filter, no overlay.
+    couple, a bride), centred on columns 4–9, square-cornered, object-cover, no filter.
     Pairs: two tall frames (4/5 or 2/3) side by side on 1–6 and 7–12, the second dropped by
     {spacing.step-lg}. A landscape photograph runs alone at full container width between pairs.
   aspect_ratios: ["4/5", "2/3", "3/2", "16/9"]
@@ -250,10 +246,9 @@ x_imagery:
     Optional, {typography.caption} {colors.olive-soft}, {spacing.step-sm} under a photograph: the place
     or the moment, in the brief's words.
   forbidden:
-    - "words on a photograph"
     - "a rule, frame or gold line around a photograph"
   no_assets_supplied: >
-    With no portrait photograph, vow is the wrong system.
+    With no portrait photograph, this is the wrong system.
 
 x_emphasis:
   device: "one line in `text-display-md` italic `text-olive` centred on a `bg-sage` band, its source beneath in `text-caption` `text-olive-soft`"
@@ -264,9 +259,9 @@ x_motion:
   principle: "Slow and once, like turning a page."
   entrance: "On load the photograph fades in over 1400ms; the headline's first line then the second rise 12px and fade in, 200ms and 400ms after."
   signature: "Photograph pairs enter one after the other, 200ms apart, fading in and rising 16px, once."
-  scroll: "Only photographs enter on scroll; words do not animate."
+  scroll: "Photographs enter on scroll."
   reduced: "Under prefers-reduced-motion nothing moves and nothing is hidden; with script off the page is complete."
-  mechanism: "CSS only: the template's data-rise (the first screen) and data-reveal (a later band) in styles/input.css."
+  mechanism: "The template's data-rise and data-reveal (styles/input.css, static/motion.js)."
 
 x_layout:
   measure:
@@ -307,6 +302,5 @@ x_layout:
     index: { as: "grid", look: "each entry a tall photograph (4/5) with its title in {typography.title} and one line", counts: "2: a pair. 3: across. 4+: rows of 3." }
   focal: "The cover's photograph leads the page. In each band after, the photographs lead and the words follow. The {colors.primary} pill is the only colour that isn't a photograph's."
   never:
-    - "words on a photograph, or a scrim"
     - "rules, frames or gold around photographs"
     - "a beige, cream or pink ground"

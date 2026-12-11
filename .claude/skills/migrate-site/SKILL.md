@@ -1,109 +1,59 @@
 ---
 name: migrate-site
-description: "Moves an existing website here page for page: an inventory, the facts and brand as notes, every old URL mapped to a page, the pages, the redirects, then the launch. Use when the owner asks to migrate, move, clone or rebuild their site and keep its pages. Not for a new design from the homepage (new-site)."
+description: "Reads a business's existing website into this app's notes: its facts and proof, voice and look, photos and logo, and the list of its pages and URLs. Use for \"bring my site over\", \"get my content from my site\", or \"move my site here and keep every page\". Not for building or redesigning the site (new-site)."
 ---
 
 # Migrate a site
 
-Done when every old URL answers on the new site (a page or a redirect),
-every fact the old site stated is in one note, once, and `npm run check`
-passes. Gather the facts first, build the pages second, and keep the URLs.
-If you convert the old pages one by one, you carry over dead sections,
-duplicated facts and the old design.
+Done when what the old site said and showed is in this app's notes: the
+facts and proof in `public/`, the voice and look in `brand/`, the photos in
+`static/images/`, the logo in `brand/logo/`, and every old page listed with
+its URL. Nothing is built here. The `new-site` skill builds from these
+notes, with the old site as its reference.
 
-## 0. Two questions
+With a name and no link, find the website on their Google listing (the
+`brand` skill's listing row) and say in one line who you found.
 
-Ask these before anything else, and write both answers at the top of
-`site-map.md`:
+## What the scripts read
 
-- **Keep the URLs?** Yes unless the structure is broken: keeping them
-  removes the largest migration risk.
-- **Faithful rebuild or redesign?** A faithful rebuild keeps the words and
-  the page set; a redesign plans both again.
+- `npm run brand-from-site -- <url>` (about a minute) reads the homepage
+  and the pages its menu links to. It writes `public/business.md`,
+  `public/proof.md` (their reviews and ratings, Google's too, and the logos
+  of others), the logo, the photographs at web size, and their colours and
+  fonts into `design/system.yaml`. It prints what it wrote and what it
+  kept, the homepage's sections by heading, where the old page's text and
+  screenshots are, and what to do next.
+- The rest of the site: the command its "Later" line prints. It reads the
+  pages the first run left into the same `raw/site/<host>/`, with every old
+  URL in `_index/inventory.md`. A page-for-page move uses the full crawl
+  below instead.
 
-Move an address that names its old technology (`/about.php`, `/menu.html`,
-`.asp`) to a clean one (`/about`), with a 301 from the old address in
-`src/redirects.ts`. The 301 keeps the page's search ranking.
+## What is yours
 
-## 1. Inventory
+- **Services:** `public/services.md` from their services page, one
+  `## <service>` each, with its price where they state one.
+- **Photographs:** look at `raw/photos.png`, then describe each numbered
+  photograph in its row of `brand/images.md`.
+- **Proof,** word for word in `public/proof.md`: name the logos in
+  `raw/logos.png` that are others' logos, and add what the script could not
+  reach (the profiles in `business.md`'s `same_as`, anything the owner
+  sent). The proof sections hide a rating or review under 4 stars. When one
+  is hidden, tell the owner in one line.
+- **The voice and the other notes** (team, FAQs, policies, audience) with
+  the `brand` skill, from the page text in `raw/site/<host>/pages/`.
+- **Legal text** word for word into `legal/`, and the old site's tracking
+  IDs into `tracking` in `src/site.ts`, so analytics carry on.
 
-Run the commands `tt-crawl playbook rebuild` prints. They crawl the site
-into `raw/site/<host>/` (`import` covers WordPress, RSS and Shopify
-collections). Add `--styles --screenshots` to the `tt-crawl pages` run:
-later steps read `_index/styles.json` and `shots/`. Read the files its
-"Read" section lists, and the screenshots. Report the pages found, the
-limit if the crawl hit it, the forms and embeds, and the tracking IDs.
+`npm run check:facts` names a note that does not read.
 
-## 2. Facts and brand (the `brand` skill)
+## Keeping every URL
 
-Write every note in `public/` and `brand/` from the crawl, with the `brand`
-skill. Copy legal text word for word into `legal/`, with `path`, `title`
-and `updated`. Then apply the brand (`BRAND.md`, "What the AI sets from
-them") and copy the tracking IDs into `src/site.ts`. `npm run check:facts`
-names a brand note that is missing or a fact note that does not read.
+When the owner wants the site moved page for page, or the old site has
+search traffic worth keeping, read `references/keep-every-url.md` before
+handing on. It covers the full crawl, the URL map, the redirects and the
+launch check.
 
-## 3. Plan: `site-map.md`
+## Hand on
 
-From the inventory and the two answers, write one row per old URL and per
-new page: keep | merge | drop | new, the target, the page's job, the notes
-it uses, and its status.
-
-- Keep a redirect the old site already had.
-- A `noindex` page is never a keep.
-- Thin, duplicate and orphan pages are the candidates to merge or drop.
-  Judge whether a page mattered by its body links (the inventory's `body
-  links` column), not its sitewide ones.
-- Dated posts go in the `posts/` collection under their old paths, not in
-  pages.
-- Reproduce every form on the old site, or drop it on purpose.
-- Sections that stay where they are (a store, a booking system) go under
-  "Out of scope" with their link.
-
-In the architecture section, list the new nav in order and the footer
-groups, mapped from `_index/furniture.json`. Anything that held a top-level
-slot then needs a decision before it goes. Propose the whole map in one
-message; the owner decides.
-
-Write the merge and drop rows into `src/redirects.ts` as you go. `npm run check` fails a keep row with no page and a merge or drop row with no redirect.
-
-## 4. The look
-
-In a faithful rebuild, keep the old site's look. Its colours and fonts are
-in the record from step 2; fill in the rest from how the old pages are laid
-out (the `design` skill's "When the site grows"). For a redesign, build the
-`new-site` skill's homepage and show it to the owner, then follow the
-`design` skill's "When the site grows".
-
-## 5. Pages, one per turn
-
-Build each page with the `pages` skill (its brief, then its own layout, in
-the site's record). Keep the old page's raw markdown open for what it said
-and which links it carried. Never fill one template from the old HTML.
-
-Done when each page is at least as good as the old one. Compare its shots
-with the old page's (`raw/site/<host>/shots/`), and keep what made the old
-page work (its photographs and their size, its emphasis).
-
-- In a faithful rebuild the copy is the owner's: keep it, with small edits at most, unless they ask for a new voice.
-- Keep the intent of each title and h1
-  (`.claude/skills/website/references/seo.md`).
-- Use the photo entries in `_index/media.json`, at full size, with their
-  alt text.
-- Point internal links at the new map.
-- For posts, follow `.claude/skills/website/references/posts.md`. Legal
-  pages render from `legal/`.
-
-Mark the row built, show the page, and stop for review before the next
-page. When the owner asked for the whole site at once, build every page in
-this turn and show them together.
-
-## 6. Plumbing, generated
-
-The build generates the plumbing (`.claude/skills/website/references/seo.md`,
-"Generated"). When something generated is wrong, fix the note or the map.
-The SEO pass is `npm run check:seo`: each page's title, description and h1,
-every old URL answering, redirects that chain, the sitemap.
-
-## 7. Launch
-
-The `website` skill's `references/launch.md`.
+Tell the owner in a line or two what came over and which facts the old site
+never stated. Then build with the `new-site` skill.

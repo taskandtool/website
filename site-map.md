@@ -1,7 +1,7 @@
 # Site map
 
-The plan for this site, and the ledger of a migration when there was an
-old site. The AI fills it (the `pages` skill, or `migrate-site` for a site
+The plan for this site, and the map of the old site's pages when there was
+one. The AI fills it (the `pages` skill, or `migrate-site` for a site
 replaced page for page); the build reads nothing from it, but `npm run
 check` holds the pages and the redirect table to it.
 

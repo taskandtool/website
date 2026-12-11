@@ -12,11 +12,12 @@ import { content } from "./content";
 import { redirectFor } from "./redirects";
 import { render } from "./layout";
 import { site, type Page } from "./site";
-import business from "./business";
+import business, { live } from "./business";
 
 type Bindings = { DATABASE_URL?: string };
 
 const app = new Hono<{ Bindings: Bindings }>();
+export { live };
 
 // Every route the build pre-renders: the listed pages, the blog index when
 // there are posts, each post, each legal page.
@@ -50,8 +51,7 @@ for (const route of routes) {
 // origin; until it is set the locations are relative.
 const origin = () => (site.url ? site.url.replace(/\/$/, "") : "");
 app.get("/sitemap.xml", (c) => {
-  const urls = routes
-    .map((r) => r.path)
+  const urls = [...routes.map((r) => r.path), ...live]
     .sort()
     .map((p) => `  <url><loc>${origin()}${p === "/" ? "/" : p}</loc></url>`)
     .join("\n");
@@ -64,7 +64,8 @@ app.get("/robots.txt", (c) =>
 );
 
 // Dynamic routes (form posts, anything computed per request) go below. They
-// run on the machine and, after deploying, in the production Worker.
+// run on the machine and, after deploying, in the production Worker. A page
+// rendered per visit also goes in `live` (src/business.tsx).
 
 // Forms, booking, payments and the private /admin (src/business.tsx): live
 // once the project has a database; until then the forms and /book are 404

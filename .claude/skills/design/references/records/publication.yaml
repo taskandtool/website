@@ -1,13 +1,12 @@
-# Folio: the weekend edition. For publishers (city and regional magazines, newspapers, newsletters,
+# publication: the weekend edition. For publishers (city and regional magazines, newspapers, newsletters,
 # any brand whose front page is a list of stories): a front page, not a feature. The nameplate runs
 # the width of the page over a dateline strip; the lead story's photograph sits large with its
 # headline set big BENEATH it, a "just published" rail beside it; below, stories in columns divided by
 # thin vertical rules, every section opened by a thick rule and a small-capitals label, kickers in one
 # newsroom red. Newsreader for every headline and paragraph, IBM Plex Sans Condensed for kickers,
-# datelines and bylines. Pure white, never warm paper. Reworked 2026-09-25 on Sarasota Magazine
-#.
-id: folio
-title: Folio
+# datelines and bylines. Pure white, never warm paper.
+id: publication
+title: Publication
 summary: >
   A publication system: a full-width nameplate over a dateline strip, a lead story with its big serif
   headline set beneath its photograph and a just-published rail beside it, stories in columns split by
@@ -120,7 +119,7 @@ tokens:
     wide: "{containers.content}"
 sections:
   overview: >
-    Folio is a front page. The nameplate (the publication's own logo, or its name in
+    This system is a front page. The nameplate (the publication's own logo, or its name in
     {typography.nameplate}) runs the width of the page over a dateline strip between two rules. The
     lead story's photograph sits large on columns 1–8 with its kicker, headline, standfirst and
     byline set beneath it; a rail of the latest stories runs down columns 9–12. After that, each
@@ -175,14 +174,12 @@ sections:
       - rule: "Put a {typography.kicker} {colors.red} kicker above every headline."
         why: "The kickers are the only red on the page, so the eye steps kicker to headline, story by story, the way it scans a printed front."
     dont:
-      - rule: "Don't set a headline or any text on a photograph."
-        why: "News photography is shown as taken; with the headline beneath the picture it stays readable over any photograph, so any clear news picture works."
       - rule: "Don't box stories in cards or give anything a shadow."
         why: "Cards are the generated default, and a front page is flat paper: stories are separated by rules and space, and a box adds a surface the paper does not have."
       - rule: "Don't round a corner, photographs included."
         why: "Print is cut square; a rounded corner turns a news picture into an app tile."
       - rule: "Don't use warm cream paper."
-        why: "Cream is the generated 'editorial' default and the old folio's mistake; this is newsprint-white."
+        why: "Cream is the generated 'editorial' default ; this is newsprint-white."
       - rule: "Don't add a second accent colour or spend {colors.red} on anything but kickers and the one button."
         why: "Red is how a reader finds the next story; any other red or a second colour competes with the kickers and the page loses its scanning order."
       - rule: "Don't set headlines in all capitals."
@@ -256,7 +253,6 @@ x_invariants:
   accessible:
     - "{colors.ink} on {colors.white} 18.9:1; {colors.red} on {colors.white} 6.1:1; {colors.white} on {colors.black} 19.7:1."
     - "Every headline is a real link with a visible focus ring; controls 48px or more."
-    - "No text on a photograph."
 
 x_imagery:
   role: >
@@ -265,7 +261,7 @@ x_imagery:
   density: "the lead always; a photograph on the first story of each section; the rest as type"
   treatment: >
     Lead: a landscape photograph, sharp, of the story's subject (a place, a
-    person, a scene), set at 16/9 on columns 1–8, square-cornered, object-cover, no overlay. Section
+    person, a scene), set at 16/9 on columns 1–8, square-cornered, object-cover. Section
     lead stories: 3/2 above the headline. Smaller stories: a 1/1 thumbnail at 96px beside the
     headline, or none. Captions and photo credits in {typography.caption} under the picture.
   aspect_ratios: ["3/2", "16/9", "4/3", "1/1"]
@@ -273,7 +269,6 @@ x_imagery:
     Optional, {typography.caption} {colors.ink-soft}, with the photographer's credit when the
     publication gives one.
   forbidden:
-    - "a headline or any text on a photograph"
     - "an AI-generated illustration or a screenshot standing in for news photography"
     - "rounded corners or a card shadow on a photograph"
   no_assets_supplied: >
@@ -286,12 +281,10 @@ x_emphasis:
   why: "On a front page the lead is the emphasis: one story set larger than all the rest."
 
 x_motion:
-  principle: "Print doesn't move. Nothing animates."
-  entrance: "None: the page is there when it loads."
+  principle: "A printed front: the page is there when it loads."
   signature: "On hover or focus a headline underlines and its photograph, if any, darkens 5%."
-  scroll: "Nothing arrives on scroll."
-  reduced: "Nothing moves in any case; hover changes remain."
-  mechanism: "Tailwind hover and focus-visible utilities only; no script, no <style> block."
+  reduced: "Hover changes remain; nothing is hidden at any time."
+  mechanism: "Tailwind hover and focus-visible utilities."
 
 x_layout:
   measure:
@@ -332,7 +325,6 @@ x_layout:
     index: { as: "grid", look: "the sections as a row: each a capitals label over a 3px rule, its latest headline and a 'More ›' link, columns divided by vertical rules", counts: "3–6: across. 7+: two rows." }
   focal: "The lead story leads the page; the rail is second; each section's first story leads its section. Red appears only on kickers, so the eye moves kicker to headline, story by story."
   never:
-    - "a headline or any text on a photograph"
     - "cards, shadows or rounded corners"
     - "cream or warm paper, or a second accent colour"
     - "a story with no date"

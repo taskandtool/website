@@ -61,14 +61,13 @@ hero        core      The service by its search name, the problem it fixes, wher
                         For a storefront business, leave this to its location page.
   related     optional  Two or three services a customer of this one often needs next, in context.
                         When: the site has them.
-  action      core      The action, with what happens after.
+  action      core      The action.
 </sections>
 
 <phrase>
   - Headline: the service by the name a customer searches for, and where; its benefit or the
     problem it solves in the subtext.
   - Included items are named things, not adjectives.
-  - Invite the reader rather than instruct them. Say in one line what happens after they get in touch.
 </phrase>
 
 <show>

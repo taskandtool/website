@@ -72,7 +72,7 @@ Mostly flat. A card or framed visual that should feel like an object gets a `lin
 
 ## Motion
 
-The first screen's words rise in once (data-rise), and one or two later bands as they come into view (data-reveal); a long row of reviews or logos may run as a marquee (data-marquee). Hover and focus take 150ms with `ease-soft`. Reduced motion shows the finished page (styles/input.css).
+Things arrive once, in reading order, as they scroll into view: a wrapper's children rise in turn (data-rise), one thing arrives on its own (data-reveal), a photograph opens (data-reveal="unveil"), and an after photograph wipes across its before (data-wipe, with data-loop to keep it going). A long row of reviews or logos may run as a marquee (data-marquee). Arrivals ease with `ease-arrive`; hover and focus take 150ms with `ease-soft`. With scripts off or reduced motion every page shows finished (styles/input.css, static/motion.js).
 
 ## Responsive Behavior
 
@@ -91,10 +91,10 @@ Don't:
 
 - Don't default to a centred hero over a glow, three feature cards, pricing, an FAQ and a final call to action whatever the content.
   It is the generated-page template; a visitor has seen it a hundred times and it says nothing about this business.
-- Don't use gradients, blur, glass or glow to make up for a weak idea.
+- Don't use blur, glass or glow to make up for a weak idea.
   Effects date fast and hide that the section has nothing to show.
-- Don't put a form beside the first headline, or a small label above the headline or above every heading.
-  Both are the generated-page look; the first screen's job is the photograph and the promise.
+- Don't put a small label above the headline or above every heading.
+  It is the generated-page look; the first screen's job is the photograph and the promise.
 - Don't reach for cream with a soft serif, or Inter with Playfair, by default.
   They are what generated sites pick; the type and colour come from the business or a library record.
 - Don't leave a section that would fit another business with the logo swapped.

@@ -1,79 +1,74 @@
 ---
 name: new-site
-description: "Builds a business's new website like a good agency: a striking homepage first, from their current site, then the system, the other pages and the launch. Use when the owner says \"build me a homepage\", \"build my site\" or \"redesign my site\", or sends a link to their business. Not for a page-for-page move (migrate-site)."
+description: "Builds a business's website from a visual reference: their own site, a site they like, or a system from the design library. Use for \"build me a site\", \"build me a homepage\", \"redesign my site\", \"copy this site\", \"I like this site\" or \"make me an example site for a roofer\". Not for reading their old site into the notes (migrate-site)."
 ---
 
 # New site
 
-Owners say little: "build me a homepage" and a link is enough to start.
-Build the homepage first and show it: most owners judge a design by
-looking at it. Build the rest of the site when they want it.
+Build the homepage first and show it: most owners judge a design by looking
+at it. Build the rest of the site when they want it.
 
-## Where things stand
+Work in one pass: read what you need once, write the notes, the look and
+the whole page, then check and look once, list everything wrong, and fix
+the whole list in one go. Do not circle back to read or search again.
 
-Read the folders and carry on from where they are:
+## 1. The reference
 
-| | Done when |
-|---|---|
-| The homepage | `src/pages/home.tsx` is this business's page, in its own tokens in `design/system.yaml`, and the owner has seen it |
-| The whole site | `DESIGN.md`'s Identity is filled and every planned row in `site-map.md` is built |
-| Launch | the site is deployed |
+Every site here is built from something you can look at. Take the first of
+these that applies:
 
-## The homepage
+1. **Their own site.** When the notes do not hold it yet, read it in with
+   the `migrate-site` skill. Then redesign it: `raw/site/<host>/shots/` is
+   how it looks today, and the new homepage carries each section the old
+   one had. When the owner wants it moved page for page, keep its shape
+   and build the pages in `site-map.md`.
+2. **A site or page the owner points at** ("copy this page", "I like the
+   menu on this one and the photos on that one"): `tt-crawl reference <url>
+   --screenshots`, once per site, saves its screenshots and styles in
+   `raw/external/<host>/` and prints where to look. Take its shape. Its
+   words, pictures and logo belong to someone else. When the owner asked
+   for a copy, copy the design.
+3. **A system from the design library**
+   (`.claude/skills/design/references/library.md`): pick the design
+   system whose "For" fits the business and start from it.
 
-Done when its words come from their own material, all their proof is on
-it, every section their homepage has is on it or left out for a reason you
-can name (`brand-from-site` lists them), its look is theirs (the `design` skill),
-and `npm run check` passes.
-The order matters; how you do each part is yours:
+## 2. The facts
 
-1. **Start from their site:** `npm run brand-from-site -- <url>` (about a minute)
-   does the mechanical part and prints what it wrote and what to read next.
-   With a name and no link, find the website on their Google listing (the
-   `brand` skill's listing row). Say in one line who you found, and ask for
-   the link when the listing has none.
-2. **The notes:** write `public/services.md` from their services page, one
-   `## <service>` each, cited. Look at `raw/photos.png`, then describe each
-   photograph in `brand/images.md`.
-3. **All the proof** in `public/proof.md`, word for word: what `brand-from-site`
-   found, the logos in `raw/logos.png` that really are others' logos, and
-   what it could not reach (the profiles in `business.md`'s `same_as`,
-   anything the owner sent). The proof sections hide a rating or review
-   under 4 stars. When one is hidden, tell the owner in one line.
-4. **The look,** with the `design` skill.
-5. **The page,** written whole from what `npm run list-parts` lists
-   (`.claude/skills/pages/references/page-code.md`), then `npm run check`
-   and fix its errors.
-6. **Review:** the `design` skill's review gate, with the `writing`
-   skill's cold read (a sub-agent) in the same list. Fix the whole list in
-   one pass.
-7. **Commit, then show it:** commit first, so `git checkout` can bring back
+The words come from the notes in `public/` and `brand/`. With no notes (a
+new business), ask the owner what they want to say when one short question
+covers it, and write a `NEED:` for each fact they have not given. When the
+owner asks for a sample or an example business, make up its facts as the
+`brand` skill's rules say: the services and what each costs, a guarantee
+with its terms, who does the work, reviews. With no photographs of theirs,
+find or generate pictures (the `images` skill generates).
+
+## 3. The homepage
+
+1. **The look,** with the `design` skill, from the reference.
+2. **The page,** written whole from what `npm run list-parts` lists
+   (`.claude/skills/pages/references/page-code.md`). The first screen is
+   the headline, three or four ticks that are reasons to choose them (the
+   guarantee, the choices, who does the work, the price or the terms), and
+   one button named for what the visitor gets ("Get a free estimate"), which
+   goes to the form or the phone.
+3. **Review, once:** `npm run check`, then the `design` skill's review
+   gate, with the `writing` skill's cold read (a sub-agent) in the same
+   list. Fix the whole list in one pass, and run `npm run check` once more.
+4. **Commit, then show it:** commit first, so `git checkout` can bring back
    any version the owner saw. Then send each width's `page.jpg` from
    `tt-crawl shoot /` with `create-deliverables` (the `work` skill). Name
    the one or two things that would make it better: their own sharp
    photographs, a fact the site does not state.
 
-Then follow the owner. For a small change, make the edit, run `tt-crawl shoot` on
-the page, look once, and send the same deliverables. A new section or page
-gets the full review.
-When they want options, or a change worth comparing, build each option as
-the real page in turn, commit each, show them side by side, and keep the
-one they pick.
+Then follow the owner. For a small change, make the edit, run `tt-crawl
+shoot` on the page, look once, and send the same deliverables. When they
+want options, build each as the real page in turn, commit each, show them
+side by side, and keep the one they pick.
 
 ## The whole site
 
-When the owner wants the rest, or brings a whole site to replace:
-
-1. **Read the rest of their site:** `tt-crawl brand <url> --resume` reads
-   only the pages the homepage crawl left. To replace a site page for page
-   and keep every old URL, use the `migrate-site` skill.
-2. **The rest of the brand record** with the `brand` skill.
-3. **Competitors, when they help** (the owner named some, or the business
-   competes on a crowded local search): `tt-crawl survey <url> --external`
-   reads what each says about itself. In `design/competitors.md`, note what
-   they claim, what everyone claims, and the gap nobody fills.
-4. **The system:** the `design` skill's "When the site grows".
-5. **The pages:** the `pages` skill.
+When the owner wants the rest: finish the record (the `design` skill's
+"When the site grows"), then plan and build the pages (the `pages` skill).
 
 ## Launch
 

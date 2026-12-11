@@ -25,11 +25,10 @@ nothing left to fix at the review gate below.
   gallery, the team, the process, the area), each in `Section`. Keep the
   proof components (`RatingLine`, `ReviewsSection`, `LogosSection`…) and
   restyle them.
-- **A site the owner likes** or wants to use: take its shape (`tt-crawl
-  reference <url>` captures its look) but not its words, pictures or logo.
-  When they ask for a copy of a design, copy it. Otherwise borrow from the
-  library record that suits them. `references/library.md` lists who each
-  record suits, its look and its preview, and how to show the owner a few.
+- **The reference** the `new-site` skill chose: their own site, a site
+  they like, or a system from `references/library.md`, which lists who
+  each system is for, its look and its preview, and how to show the owner
+  a few.
 
 ## When the site grows
 
@@ -44,7 +43,7 @@ section, then the phone. Compare it with the page it replaces
 (`raw/site/<host>/shots/`) or the one the owner pointed at. Is it clearly
 better, and would the owner send it to someone?
 
-List every problem (broken, cramped, out of line, hard to read, generic),
-then fix the whole list in one pass. Fix each hint `npm run check` printed,
+List every problem (broken, cramped, out of line, hard to read, generic,
+and each mark the `tropes` skill lists under Look), then fix the whole list in one pass. Fix each hint `npm run check` printed,
 or keep it on purpose with `data-lint-allow="<rule>"` on its element and
 say so. Then run `npm run check` once more.

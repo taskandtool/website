@@ -1,13 +1,12 @@
-# Tally: the lead-generation arm. Studied from contractor quote pages that
+# home-services: the lead-generation arm. Studied from contractor quote pages that
 # convert: checked claims that scan at a glance, photographs of the work, cards
 # and tap tiles, and proof shown with the marks of whoever gave it.
 # The one idea: every rating, review and certification carries its source's own
 # mark in full colour (Google's G, Facebook's f, the manufacturer's badge) on a
 # light band, so the reader sees whose stars they are. Dark is kept for the one
-# closing band and the footer. (Proof on dark bands, the first version, hid the
-# marks and read as an odd purple banner; 2026-09-24.)
-id: tally
-title: Tally
+# closing band and the footer: on a dark band the marks are hidden.
+id: home-services
+title: Home services
 summary: >
   A lead-generation system: one heavy grotesk on white, one action colour,
   checked one-line claims, photographs of the work, and ratings, reviews and
@@ -124,7 +123,7 @@ tokens:
     wide: "{containers.content}"
 sections:
   overview: >
-    Tally shows whose word each thing is. The company speaks in checked
+    This system shows whose word each thing is. The company speaks in checked
     claims, steps and photographs of its work. Other people's words (ratings,
     reviews, certifications) carry their source's own mark in full colour, on
     {colors.canvas} or {colors.panel}, so the reader sees at a glance that the
@@ -169,7 +168,7 @@ sections:
     may sit sticky in its column.
   elevation_and_depth: >
     Flat. Depth is the alternation of {colors.canvas} and {colors.panel}, the one dark close, and a one-pixel {colors.line}
-    border on the form card and inputs. No shadows, no gradients.
+    border on the form card and inputs. No shadows.
   components: >
     Two radii. {rounded.tight} (6px) for everything pressed or typed:
     buttons, inputs, answer tiles, badges. {rounded.card} (14px) for
@@ -194,7 +193,7 @@ sections:
   dos_and_donts:
     do:
       - rule: "Use the split head (words left, card right) on purpose: a lead page's reader acts on the first screen, so the action sits beside the promise, as the landing guide asks."
-        why: "The split hero is a generated-page default when it is automatic; here it is declared, and the full-bleed work strip, the checks and the marked proof are what make it tally."
+        why: "The split hero is a generated-page default when it is automatic; here it is declared, and the full-bleed work strip, the checks and the marked proof are what make this system."
       - rule: "Set every rating, review and certification with its source's own mark in full colour, on {colors.canvas} or {colors.panel}."
         why: "A reader trusts a rating when they can see whose it is; the marks are drawn for light ground, and in colour they are the brightest things on a quiet page."
       - rule: "Set certification and membership logos on their own {colors.canvas} bar, trimmed to their visible edges and sized by shape (a square badge taller than a wordmark) so they read as one height, on one line."
@@ -318,7 +317,7 @@ x_invariants:
 
 x_imagery:
   role: >
-    Evidence, and plenty of it: tally is photograph-led. Where a band has photographs it shows
+    Evidence, and plenty of it: this system is photograph-led. Where a band has photographs it shows
     them first and large, and the page carries more pictures than paragraphs. A photograph sits
     at {rounded.card} with its caption beneath, never as decoration and never behind a band's
     text.
@@ -326,15 +325,14 @@ x_imagery:
   treatment: >
     Photographs at {rounded.card}, in a 2- or 3-up grid, each with its
     caption beneath when it has one. The hero may carry one wide photograph
-    full-bleed, as a strip beneath the words and the card, never under them: the
-    words stay on {colors.canvas} and nothing fades. On a phone the strip sits
+    full-bleed, as a strip beneath the words and the card: the
+    words stay on {colors.canvas}. On a phone the strip sits
     between the words and the next band.
   aspect_ratios: ["4/3", "3/2", "1/1", "16/9"]
   caption: >
     {typography.caption} in {colors.ink-muted} beneath the photograph. Its
     words come from the brand folder (see standards/copy.md).
   forbidden:
-    - "text over a photograph"
     - "a photograph used as decoration"
   no_assets_supplied: >
     If the brief supplies no images, do not invent image paths. With no
@@ -349,8 +347,8 @@ x_emphasis:
 # How any band of any page is laid out in this system.
 # Look only: never a page type, never what content goes where.
 x_motion:
-  principle: "still: the page is evidence for a reader deciding on the first screen, and anything that rises or fades in delays the promise, the checks and the card that the split head puts side by side. The button's fill changes to {colors.primary-deep} on hover, instantly; nothing else changes."
-  reduced: "nothing moves in any case; nothing is hidden at any time"
+  principle: "The page is evidence for a reader deciding on the first screen: the promise, the checks and the card stand side by side as it loads. The button's fill changes to {colors.primary-deep} on hover."
+  reduced: "nothing is hidden at any time"
 
 x_layout:
   measure:
@@ -438,8 +436,7 @@ x_layout:
   never:
     - "a rating or review without its source's mark, or proof on {colors.night}: the mark in colour is how the reader knows whose it is"
     - "a pill, or a radius other than {rounded.tight} and {rounded.card}; the two radii tell pressed things from containers"
-    - "text over a photograph, or a photograph faded into a colour; the head's photograph is a strip beneath the words"
     - "claims as running paragraphs; the check is the unit of scanning"
     - "photographs four across, or a 3 + 1 row; an orphan reads as a leftover"
     - "logo marks on {colors.night}; they are drawn for white, and on dark they need chips and look like stickers"
-    - "a shadow or a gradient; depth is the light/dark band split"
+    - "a shadow; depth is the light/dark band split"

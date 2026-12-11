@@ -18,6 +18,12 @@ export function Layout({ page, children }: { page: Page; children?: Child }) {
         <meta property="og:title" content={pageTitle(page)} />
         <meta property="og:description" content={page.description} />
         <meta property="og:type" content="website" />
+        {page.image && site.url ? (
+          <>
+            <meta property="og:image" content={canonicalUrl(page.image) ?? ""} />
+            <meta name="twitter:card" content="summary_large_image" />
+          </>
+        ) : null}
         {googleFontsUrl ? (
           <>
             <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -25,6 +31,9 @@ export function Layout({ page, children }: { page: Page; children?: Child }) {
             <link rel="stylesheet" href={googleFontsUrl} />
           </>
         ) : null}
+        {/* Motion: the stylesheet holds arrivals back only while data-js is on the root, so a page without the script is whole. */}
+        <script>{raw(`document.documentElement.dataset.js=""`)}</script>
+        <script src="/motion.js" defer onerror="delete document.documentElement.dataset.js" />
         <link rel="stylesheet" href="/site.css" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         {page.canonical !== false && canonicalUrl(page.path) ? <link rel="canonical" href={canonicalUrl(page.path)!} /> : null}
@@ -43,7 +52,7 @@ export function Layout({ page, children }: { page: Page; children?: Child }) {
           Skip to content
         </a>
         <Notice />
-        <Header current={page.path} />
+        <Header current={page.path} menu={page.menu !== false} />
         <main id="main" class="flex-1">{children}</main>
         <Footer />
       </body>
@@ -84,14 +93,14 @@ function Notice() {
   );
 }
 
-function Header({ current }: { current: string }) {
+function Header({ current, menu }: { current: string; menu: boolean }) {
   return (
     <header class="border-b border-line">
       <div class="mx-auto flex max-w-wide items-center justify-between gap-6 px-5 py-5 sm:px-8">
         <a href="/" class="no-underline" aria-label={`${site.name} home`}>
           <Wordmark />
         </a>
-        <nav aria-label="Main">
+        {menu && <nav aria-label="Main">
           <ul class="flex items-center gap-x-6 text-base">
             {site.nav.map((item) => (
               <li>
@@ -105,7 +114,7 @@ function Header({ current }: { current: string }) {
               </li>
             ))}
           </ul>
-        </nav>
+        </nav>}
       </div>
     </header>
   );

@@ -1,12 +1,11 @@
-# Civic: the front desk. For public bodies (cities, counties, school districts, libraries, public
+# public-sector: the front desk. For public bodies (cities, counties, school districts, libraries, public
 # utilities, universities' public faces): most visitors come to do one task, so the first screen is
 # a wide photograph of the place with a white service counter laid over its lower edge, holding the
 # headline and the top tasks as big verb-first links. Navy header and footer, white and cool mist
 # bands, a marigold notice tag for dated notices, Source Serif 4 heads over Public Sans. Distinct
-# from crest (dark fade, words on the picture) and open (video, white signup band under it). Built
-# 2026-09-25 on the City of Sarasota.
-id: civic
-title: Civic
+# from outdoor-services (dark fade, words on the picture) and venue-event (video, white signup band under it).
+id: public-sector
+title: Public sector
 summary: >
   A public-body system: a wide photograph of the place with a white service counter laid over its
   lower edge (the headline and the top tasks as big verb-first links), navy header and footer,
@@ -112,11 +111,11 @@ tokens:
     wide: "{containers.content}"
 sections:
   overview: >
-    Civic is a front desk. Under a {colors.navy} header, a wide photograph of the place runs full
+    This system is a front desk. Under a {colors.navy} header, a wide photograph of the place runs full
     width, and a {colors.white} counter panel is laid over its lower edge: the headline in
     {typography.display} Source Serif and, beneath it, the top tasks as large links in
     {typography.task}, each starting with a verb and ending in an arrow. The words sit on the
-    counter, never on the photograph. After it, bands alternate {colors.white} and {colors.mist};
+    counter. After it, bands alternate {colors.white} and {colors.mist};
     news, meetings and events are dated rows; a notice carries a {colors.marigold} tag; the page
     closes on a {colors.navy} band with the phone number and the building's address.
   colors: >
@@ -167,8 +166,6 @@ sections:
       - rule: "Close the page on the {colors.navy} band with the phone number in {typography.section} and the building's address and hours."
         why: "Many visitors end up needing a person; the number and the door are the public body's last and most useful answer."
     dont:
-      - rule: "Don't set words on the photograph or lay a scrim over it."
-        why: "The words sit on the white counter, so they stay readable over any photograph and any clear picture of the place works."
       - rule: "Don't use a carousel or slider of banners."
         why: "A slider of flyers is the default public-site hero and hides most of its slides; one clear photograph says where you are."
       - rule: "Don't use a flyer, banner or graphic with words in it as a photograph."
@@ -252,13 +249,12 @@ x_declares: []
 # ── Extensions ────────────────────────────────────────────────────
 x_invariants:
   style:
-    - "The counter: a {colors.white} panel on columns 2–11 over the photograph's lower edge, holding the headline and the top tasks; no words on the photograph."
+    - "The counter: a {colors.white} panel on columns 2–11 over the photograph's lower edge, holding the headline and the top tasks."
     - "{colors.navy} header, footer and close; {colors.white} and {colors.mist} bands; {colors.marigold} only as a notice tag."
     - "Every news item, meeting and event is dated in full, as a row."
   accessible:
     - "{colors.ink} on {colors.white} 17.6:1, on {colors.mist} 15.7:1; {colors.white} on {colors.navy} 15.1:1; {colors.primary} on {colors.white} 12.2:1."
     - "Task links are 64px targets; every control 48px or more; input borders 3:1."
-    - "No text on a photograph anywhere."
 
 x_imagery:
   role: >
@@ -269,13 +265,12 @@ x_imagery:
   treatment: >
     Head: a landscape photograph, sharp, of the place (not a person, not an
     event flyer), with its subject in the upper two thirds, since the lower 200px sits under the
-    counter. Full bleed at 21/9, object-cover, no filter or overlay. Inside: 3/2 frames at 4px
+    counter. Full bleed at 21/9, object-cover, no filter. Inside: 3/2 frames at 4px
     corners beside rows or above index entries, never a graphic with words on it.
   aspect_ratios: ["21/9", "3/2", "4/3", "1/1"]
   caption: >
     Optional, {typography.caption} {colors.ink-soft}, {spacing.step-xs} under a photograph.
   forbidden:
-    - "words on a photograph, or a scrim"
     - "a flyer, banner or graphic with text used as a photograph"
     - "a carousel"
   no_assets_supplied: >
@@ -288,12 +283,11 @@ x_emphasis:
   why: "A public notice is the one thing a public body must not let a visitor miss, and one tag in one colour says so without alarm."
 
 x_motion:
-  principle: "Steady; nothing moves that a visitor would have to wait for."
+  principle: "Steady and quick."
   entrance: "On load the counter rises 16px and fades in over 400ms; the photograph and everything else are already there."
   signature: "On hover or focus a task link's arrow moves 4px right over 150ms."
-  scroll: "Nothing arrives on scroll."
   reduced: "Under prefers-reduced-motion nothing moves and nothing is hidden; with script off the page is complete."
-  mechanism: "CSS only: the template's data-rise (the first screen) and data-reveal (a later band) in styles/input.css, and group-hover/group-focus-visible translate on the arrow."
+  mechanism: "The template's data-rise and data-reveal (styles/input.css, static/motion.js), and group-hover/group-focus-visible translate on the arrow."
 
 x_layout:
   measure:
@@ -334,7 +328,6 @@ x_layout:
     index: { as: "grid", look: "each entry a 3/2 frame (when the brief gives one), the title in {typography.title} as a link, one line beneath", counts: "2–3: across. 4: two by two. 5+: rows of 3." }
   focal: "The counter's tasks lead the page: what a visitor came to do is the first thing they can click. In each band after, the dated row or the named link leads; the photograph is where, not what."
   never:
-    - "words on a photograph, or a scrim"
     - "a carousel or slider of banners"
     - "a beige or cream ground, or tinted text"
     - "marigold used as anything but a notice tag"

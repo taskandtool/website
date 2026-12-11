@@ -284,4 +284,7 @@ admin.route(
 );
 business.route("/admin", admin);
 
+/** The pages rendered per visit (a page with a form on it): add each one's path, so the sitemap lists it and `npm run check` reads it. */
+export const live: string[] = [];
+
 export default business;

@@ -2,8 +2,8 @@
 # the headline, a forward lean on everything that moves, and a scoreboard
 # ticker when a band holds a list of short items. The loudest system in the roster, for gyms,
 # boxing, martial arts and sports: the hero is an action photograph cut by a diagonal flood block.
-id: velocity
-title: Velocity
+id: gym-sports
+title: Gym sports
 summary: >
   A kinetic single-hue system: ultramarine flooding whole bands against white
   and true black, condensed black-weight numerals set larger than the headline
@@ -118,7 +118,7 @@ tokens:
     wide: "{containers.content}"
 sections:
   overview: >
-    Velocity is a scoreboard, not a brochure. Three surfaces do everything:
+    This system is a scoreboard, not a brochure. Three surfaces do everything:
     {colors.primary} at full saturation, {colors.white}, and {colors.black}.
     Each band of the page is one of the three, edge to edge, and the hue is
     never rationed to a button; whole sections sit on it. When a band has a
@@ -127,9 +127,9 @@ sections:
     also has a photograph, the numeral crosses its edge. Headlines come second in size and are set in the same
     condensed black weight. Prose is short and set in Barlow, the wide sibling
     of the display face, so the two are visibly related and visibly different.
-    Motion is part of the identity and is bounded to two things: one staggered
+    Motion is part of the identity: a staggered
     rise per band as it enters the viewport, and a ticker that never stops,
-    used only when a band holds a list of short items.
+    when a band holds a list of short items.
   colors: >
     {colors.primary} is the ground for at least a third of the page, always
     with {colors.white} text (7.16:1); secondary text on the hue steps down by
@@ -199,8 +199,8 @@ sections:
         why: "A single saturated hue only reads as a choice at scale. At button size it is every other blue button on the web."
       - rule: "Skew every filled action by -12 degrees and counter-skew its text."
         why: "The parallelogram is the one shape that says movement without moving; it is the system's mark and a rectangular button reads as a different product."
-      - rule: "Run exactly one staggered rise per band, 80ms apart and 500ms long. When a band holds a list of short items, it may run as the ticker, at most one per page; a page without such a list has no ticker."
-        why: "Motion is the identity, so it must be disciplined: a fixed budget of two kinds keeps it a signature rather than noise, a ticker with no list to carry is decoration, and both are switched off under prefers-reduced-motion."
+      - rule: "Run a staggered rise per band, 80ms apart and 500ms long. When a band holds a list of short items, it may run as the ticker."
+        why: "Motion is the identity: the rise and the ticker are its signature, and both are switched off under prefers-reduced-motion."
       - rule: "Set every label in {typography.label}, uppercase, under or beside the figure it names."
         why: "Uppercase condensed captions are scoreboard grammar: they encode 'this is the unit and source of that number'. Above a heading they are decoration and the lint is right to object."
       - rule: "Alternate band surfaces and keep every band edge-to-edge."
@@ -208,16 +208,14 @@ sections:
     dont:
       - rule: "Don't put {colors.primary} text on {colors.black}, or {colors.black} text on {colors.primary}."
         why: "Both measure under 3:1. The hue meets black only as an adjacent block, never as type on a ground."
-      - rule: "Don't introduce a grey surface, a tint of the hue as a background, or a gradient."
-        why: "The system has three surfaces. A fourth flattens the alternation that gives the page its rhythm, and a gradient turns a flat ink into a screen effect."
+      - rule: "Don't introduce a grey surface or a tint of the hue as a background."
+        why: "The system has three surfaces. A fourth flattens the alternation that gives the page its rhythm."
       - rule: "Don't round a corner or cast a shadow anywhere."
         why: "Speed has corners. A radius softens the parallelogram into a pill and a shadow implies floating, and nothing here floats; it overlaps."
       - rule: "Don't put more than one figure in a band, or three figures in a row."
         why: "One number per band is a claim the eye can check. A stat bar is three claims at equal volume, which is the same as none."
       - rule: "Don't italicise prose or quotes, and don't set a numeral upright."
         why: "The lean is meaning: it marks the system's own assertions. Spread to prose it becomes styling, and an upright numeral looks like a mistake beside the leaning ones."
-      - rule: "Don't animate on hover beyond the colour change, and don't animate anything a second time."
-        why: "The motion budget is spent on the entrance and, where there is one, the ticker. Hover choreography on cards is the template tell the entrance declaration does not cover."
   responsive_behavior: >
     Below 1024px the numeral steps from {typography.figure-xl} to
     {typography.figure-lg} and sits in normal flow above the photograph rather
@@ -325,24 +323,16 @@ x_components:
     typography: "{typography.copy}"
 
 # The website's design hints this system uses on purpose (npm run check:design).
-x_declares:
-  - entrance-everywhere
-x_declares_reasons:
-  entrance-everywhere: >
-    Motion is this system's identity, not a flourish. Each band's contents rise in once, 80ms apart
-    over 500ms, as the band enters the viewport. It is declared because the lint rightly treats
-    entrance animation as a template default; here it is bounded (one moment per band, nothing on
-    hover, nothing repeated) and it is switched off under prefers-reduced-motion in both the CSS
-    variants and the script.
+x_declares: []
 
 # ── Extensions ────────────────────────────────────────────────────
 x_invariants:
   style:
-    - "Three surfaces only: {colors.primary}, {colors.white}, {colors.black}. No grey, tint or gradient ground."
+    - "Three surfaces only: {colors.primary}, {colors.white}, {colors.black}. No grey or tint ground."
     - "Every band is full-bleed and at least a third of the page sits on {colors.primary}."
     - "When a band has a figure, it is the largest object on the screen, in the condensed 800 italic; when the band also has a photograph, the numeral overlaps it at desktop width."
     - "Filled actions are parallelograms (-12 degrees x-skew). No radius and no shadow anywhere."
-    - "Motion budget: one staggered rise per band, plus at most one ticker when a band holds a list of short items. Nothing else moves."
+    - "Motion: a staggered rise per band, and the ticker when a band holds a list of short items."
   accessible:
     - "{colors.primary} text is never on {colors.black} and {colors.black} text is never on {colors.primary} (both under 3:1)."
     - "Text on {colors.primary} is {colors.white} (7.16:1), stepping down by size, never by tint; secondary text on {colors.black} is {colors.smoke} (11.0:1); on {colors.white} never lighter than {colors.graphite} (10.63:1)."
@@ -350,31 +340,30 @@ x_invariants:
     - "Tap targets >= 44x44px at every breakpoint; focus is a 4px {colors.white} or {colors.black} outline offset from the control."
 
 x_motion:
-  principle: "One staggered rise per band and one signature, the ticker. Nothing else moves: hover is a colour change only, and nothing animates a second time."
+  principle: "A staggered rise per band and the signature, the ticker. Hover is a colour change."
   entrance: "On load, the head's headline, lead, figure and action each rise 24px and fade in from transparent over 500ms on cubic-bezier(.2,.7,.2,1), 80ms apart."
-  signature: "The scoreboard ticker: when a band holds a list of short items, a {colors.black} strip of {typography.label} uppercase items split by 1px {colors.white} rules runs left at about 40px per second, forever, at most one per page (in the reference, directly under the head)."
-  scroll: "Every band's contents arrive once with the same rise, 24px over 500ms, 80ms apart in reading order, when 15% of the band enters the viewport; the ticker keeps running. Nothing else arrives on scroll."
+  signature: "The scoreboard ticker: when a band holds a list of short items, a {colors.black} strip of {typography.label} uppercase items split by 1px {colors.white} rules runs left at about 40px per second, forever (in the reference, directly under the head)."
+  scroll: "Every band's contents arrive once with the same rise, 24px over 500ms, 80ms apart in reading order, when 15% of the band enters the viewport; the ticker keeps running."
   reduced: "Under prefers-reduced-motion nothing moves and nothing is hidden: no element rises in, and the ticker stands still showing its first items; with script off the page is complete."
-  mechanism: "CSS only: the template's data-rise (the first screen) and data-reveal (a later band) in styles/input.css; the ticker is a data-marquee row (its list twice, as ReviewsSection does), still under reduced motion. Hover colour changes use transition-colors."
+  mechanism: "The template's data-rise and data-reveal (styles/input.css, static/motion.js); the ticker is a data-marquee row (its list twice, as ReviewsSection does), still under reduced motion. Hover colour changes use transition-colors."
 
 x_imagery:
   role: >
     Evidence cut hard. A photograph shares a row with its band's figure when
-    the band has one, and carries nothing on it except the overlapping
+    the band has one, and carries the overlapping
     numeral.
   density: "at most one photograph per band where supplied, beside that band's figure when it has one; never two adjacent images unless they are a deliberate pair at unequal sizes"
   treatment: >
-    Hard-cropped, square-cornered, no overlay, no scrim, no filter, no border.
+    Hard-cropped, square-cornered, no filter, no border.
     Images are cropped wide (3:1 or 16:9) or square, never 4:3, and are sized
     to the grid so the numeral can overlap one edge by roughly a fifth of its
-    width. The overlap, and the head's solid flood block over the photograph's free side, are the only things ever placed on a photograph; the subject is never covered and never tinted.
+    width. The numeral overlaps the photograph, and the head's solid flood block sits over its free side; the subject is never covered and never tinted.
   aspect_ratios: ["3/1", "16/9", "1/1"]
   caption: >
-    A caption sits below the image, never on it, in {typography.caption} in
+    A caption sits below the image, in {typography.caption} in
     {colors.graphite} on white or {colors.white} on the hue, {colors.smoke} on black. Its words
     come from the brand folder (see standards/copy.md).
   forbidden:
-    - "text or headings on a photograph itself: words sit on the head's solid flood block, and the numeral overlapping an edge is the one thing on the image"
     - "rounded corners, borders or shadows on an image"
     - "duotone, colour wash, blur or any tint of the hue over an image"
     - "a photograph used as a full-bleed background behind prose"

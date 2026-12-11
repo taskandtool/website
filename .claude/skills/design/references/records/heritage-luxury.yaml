@@ -1,9 +1,9 @@
-# Plinth is the still, light, classical arm of the library: where vesper is
-# nocturnal and layered, plinth is ivory, flat and symmetrical. The whole
+# heritage-luxury is the light, classical arm of the library: where barber-after-dark is
+# nocturnal and layered, this one is ivory, flat and symmetrical. The whole
 # argument is restraint: a museum object label, a title page, an engraved
 # plate. Nothing floats, nothing glows, nothing is rounded except a seal.
-id: plinth
-title: Plinth
+id: heritage-luxury
+title: Heritage luxury
 summary: >
   A neo-classical system: an ivory ground, one refined serif in a display cut
   and a text cut, hairline gold rules, and a centred, symmetrical composition.
@@ -117,7 +117,7 @@ tokens:
     wide: "{containers.content}"
 sections:
   overview: >
-    Plinth reads as a printed catalogue laid open on a table. The ground is
+    This system reads as a printed catalogue laid open on a table. The ground is
     {colors.ivory}; a second ground, {colors.stone}, marks a band in a changed
     register and the footer, the way a catalogue changes paper stock for
     its plates. Everything is centred on one axis. Sections are separated by a
@@ -171,8 +171,7 @@ sections:
     the headline, it is set as the inscription line in {typography.label}
     capitals; otherwise the stack has none.
   elevation_and_depth: >
-    There is none. No box-shadow, no backdrop blur, no gradient, no overlay on
-    a photograph. Depth is expressed by exactly one device: the frame. An
+    There is none. No box-shadow, no backdrop blur. Depth is expressed by exactly one device: the frame. An
     element that needs to read as an object gets a {colors.gold} hairline
     border and an ivory mat, the way a plate does. A second ground in
     {colors.stone} marks a change of register, not a change of height.
@@ -210,16 +209,16 @@ sections:
     dont:
       - rule: "Don't set text in {colors.gold}, at any size."
         why: "It measures 2.12:1 on ivory and 1.86:1 on stone. Gold text is the obvious luxury move and the obvious accessibility failure; the bronze exists so it never has to happen."
-      - rule: "Don't apply a box-shadow, a backdrop blur, a gradient or a scrim anywhere."
-        why: "Each is a third surface the system does not have. Plinth is flat by construction; one shadow turns a catalogue page into a card layout."
+      - rule: "Don't apply a box-shadow or a backdrop blur anywhere."
+        why: "Each is a third surface the system does not have. This system is flat by construction; one shadow turns a catalogue page into a card layout."
       - rule: "Don't round a corner on anything but the seal."
         why: "A 4px radius on a button is the default every generated page reaches for. Square corners are what make the button read as a printed rule rather than a UI control."
       - rule: "Don't track display type negatively or set headings in capitals."
         why: "Tight tracking is the contemporary tell; capitals at display size shout. A classical title is set in upper-and-lower case at its natural spacing."
       - rule: "Don't introduce a sans-serif, a third weight of either cut, or a second accent colour."
         why: "The restraint is the message. Every addition is a variable the reader must resolve, and the system's calm comes from having almost none."
-      - rule: "Don't put text over a photograph, or crop a plate to a shape."
-        why: "A plate is looked at, not read through. Overlaid text turns it into a web hero and breaks the frame that gives the image its status."
+      - rule: "Don't crop a plate to a shape."
+        why: "A shaped crop breaks the frame that gives the image its status."
   responsive_behavior: >
     Below 768px the twelve-column grid collapses to one column and every plate
     becomes full width, keeping its frame and mat at half the padding.
@@ -320,7 +319,7 @@ x_declares_reasons:
 # ── Extensions ────────────────────────────────────────────────────
 x_invariants:
   style:
-    - "No box-shadow, backdrop blur, gradient or image scrim anywhere."
+    - "No box-shadow or backdrop blur anywhere."
     - "Every photograph is framed by a {colors.gold} hairline with an ivory mat and carries its plate number beneath."
     - "One serif model in two cuts; no sans-serif appears."
     - "Headings, figures and actions are centred on the page axis; plates are placed symmetrically in the grid."
@@ -337,13 +336,12 @@ x_invariants:
 x_imagery:
   role: >
     Documentary, presented as plates. A photograph is an object on display:
-    framed, matted and numbered, and never cropped to a shape, tinted or
-    written over.
+    framed, matted and numbered, and never cropped to a shape or tinted.
   density: "one plate per content section where supplied, placed symmetrically; a pair of plates may share a row"
   treatment: >
     Every image sits inside a one-pixel {colors.gold} frame with an ivory mat
     of {spacing.step-sm} on all sides, square-cornered, at its natural aspect or
-    3/2. No overlay, no scrim, no gradient, no text on top, no filter. Plates
+    3/2. No filter. Plates
     are placed on the page axis: 12 columns wide, 8 columns centred, or two of
     6 side by side. A square plate is 4 or 6 columns wide and centred.
   aspect_ratios: ["16/9", "3/2", "1/1"]
@@ -353,7 +351,6 @@ x_imagery:
     When the brand folder records a caption it follows the number; its words
     come from the brand folder (see standards/copy.md).
   forbidden:
-    - "text or headings overlaid on a photograph"
     - "an unframed image, or a frame in any colour but gold"
     - "rounded corners, shadows, duotone, colour wash or filter"
     - "an off-centre plate, or a plate used to fill space"
@@ -370,12 +367,12 @@ x_emphasis:
   applies_to: "at most one statistic per page"
   why: "A plinth carries one object. The rules above and below are the plinth; a second figure on the page would need a second plinth, and the room has one."
 
-# Layout for every band of every page, in plinth's own terms: one centred axis,
+# Layout for every band of every page, in this system's own terms: one centred axis,
 # plates placed symmetrically, bands divided by the lozenge rule, the catalogue
 # table for anything with rows. Look only: no page type, no content.
 x_motion:
-  principle: "still: a plate is an object set on display, and a museum room holds still around it, so nothing rises, fades or turns. The one change on the page is the {colors.primary} button deepening to {colors.ink} on hover, a 180ms colour transition and not a movement."
-  reduced: "nothing moves in any case; the hover colour change is the only transition, and nothing is hidden at any time"
+  principle: "A plate is an object set on display. The {colors.primary} button deepens to {colors.ink} on hover, a 180ms colour transition."
+  reduced: "the hover colour change remains, and nothing is hidden at any time"
 
 x_layout:
   measure:

@@ -12,7 +12,7 @@ import { parseArgs, plain } from "../src/data/cli.mjs";
  * the ones without (so `--first-screen /about` keeps /about as an argument);
  * `tryHelp` is how a script with no .mjs launcher is asked for its usage.
  */
-export function start(script, help, { flags = [], bools = [], args = false, tryHelp = `node scripts/${script}.mjs --help` } = {}) {
+export function start(script, help, { flags = /** @type {string[]} */ ([]), bools = /** @type {string[]} */ ([]), args = false, tryHelp = `node scripts/${script}.mjs --help` } = {}) {
   const a = parseArgs(process.argv.slice(2), { bare: bools });
   plain(a, help, script, { flags: [...flags, ...bools], args, tryCmd: tryHelp });
   return a;

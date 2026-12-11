@@ -23,7 +23,7 @@ standard.
    of business usually needs, most necessary first. Take the minimum, then
    add a page only when `public/` and `brand/` hold the facts for it: an
    empty team, blog or FAQ page costs more trust than a missing one. With an
-   old site, its pages are in the ledger already (the `migrate-site` skill)
+   old site, its pages are rows in `site-map.md` already (the `migrate-site` skill)
    and each keep or merge row becomes a page here.
 3. **One row per page in `site-map.md`**, with its job and the notes it
    draws on, status `planned`. Write the nav under "Architecture", with the
@@ -38,8 +38,7 @@ standard.
    Two things would make it better: a typical price, and photographs of a wardrobe.
    ```
 
-   Then carry on: build them all and show them together. In a migration
-   (`migrate-site`), build and review each page in its own turn instead. Put
+   Then carry on: build them all and show them together. Put
    what the owner changes later into the briefs.
 
 ## 2. A brief per page
@@ -69,9 +68,9 @@ its `<variant>`), lists what the type can hold. You choose:
   wording from a guide or another page. Then fill the search fields.
 
   Draft hero: "Bespoke kitchens crafted with passion and precision." <!-- tropes-allow -->
-  Rewrite: "We make solid oak kitchens in our Leeds workshop and fit them in
-  three days." The rewrite has the material, the place and the wait: the
-  facts a buyer compares.
+  Rewrite: "Get a solid oak kitchen, made in Leeds and fitted in three
+  days." The rewrite has what the buyer gets, the material, the place and
+  the wait.
 
 ## 3. Build each page
 

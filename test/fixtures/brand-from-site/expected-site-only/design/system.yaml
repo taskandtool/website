@@ -96,6 +96,7 @@ tokens:
     wide: 80rem
   easing:
     soft: cubic-bezier(0.2, 0, 0, 1)
+    arrive: cubic-bezier(0.16, 1, 0.3, 1)
 
 sections:
   overview: >-
@@ -145,10 +146,14 @@ sections:
     {colors.surface} with {shadows.lift}; the team's admin cards get
     {shadows.card}.
   motion: >
-    The first screen's words rise in once (data-rise), and one or two later
-    bands as they come into view (data-reveal); a long row of reviews or logos
-    may run as a marquee (data-marquee). Hover and focus take 150ms with
-    {easing.soft}. Reduced motion shows the finished page (styles/input.css).
+    Things arrive once, in reading order, as they scroll into view: a wrapper's
+    children rise in turn (data-rise), one thing arrives on its own
+    (data-reveal), a photograph opens (data-reveal="unveil"), and an after
+    photograph wipes across its before (data-wipe, with data-loop to keep it
+    going). A long row of reviews or logos may run as a marquee (data-marquee).
+    Arrivals ease with {easing.arrive}; hover and focus take 150ms with
+    {easing.soft}. With scripts off or reduced motion every page shows finished
+    (styles/input.css, static/motion.js).
   responsive_behavior: >
     Phone and desktop are two compositions of the same content. Type is fluid,
     so headings need no phone sizes. Below 1024px a split stacks, text first
@@ -167,11 +172,10 @@ sections:
           pricing, an FAQ and a final call to action whatever the content."
         why: "It is the generated-page template; a visitor has seen it a hundred times
           and it says nothing about this business."
-      - rule: "Don't use gradients, blur, glass or glow to make up for a weak idea."
+      - rule: "Don't use blur, glass or glow to make up for a weak idea."
         why: "Effects date fast and hide that the section has nothing to show."
-      - rule: "Don't put a form beside the first headline, or a small label above the
-          headline or above every heading."
-        why: "Both are the generated-page look; the first screen's job is the photograph
+      - rule: "Don't put a small label above the headline or above every heading."
+        why: "It is the generated-page look; the first screen's job is the photograph
           and the promise."
       - rule: "Don't reach for cream with a soft serif, or Inter with Playfair, by
           default."

@@ -1,13 +1,12 @@
-# Keystone: the product keynote. For enterprises (industrial technology, B2B manufacturers, software
+# industrial-b2b: the product keynote. For enterprises (industrial technology, B2B manufacturers, software
 # and services companies, public companies with investors to speak to): serious, bright and
 # orderly, like a big technology company's own site. The head is a stage: the headline and two
 # actions on white at the left, the product in a large rounded tile on a pale blue stage at the
 # right. Below: accolade marks in a quiet row, rounded image tiles with "Learn more ›" chevron
 # links, a graphite band of big figures, and dated news cards. Figtree throughout. Distinct from
-# civic (serif, navy bars, a counter over a photograph) and quiet (monochrome, no tiles). Built
-# 2026-09-25 on Helios Technologies, Sarasota.
-id: keystone
-title: Keystone
+# public-sector (serif, navy bars, a counter over a photograph) and minimal-product (monochrome, no tiles).
+id: industrial-b2b
+title: Industrial B2B
 summary: >
   An enterprise system: a split stage head (headline and two actions left on white, the product in
   a 24px-rounded tile on a pale blue stage right), a quiet row of accolade marks, rounded image
@@ -114,7 +113,7 @@ tokens:
     wide: "{containers.content}"
 sections:
   overview: >
-    Keystone is a keynote. The first screen is a stage: on {colors.white} at the left, the
+    This system is a keynote. The first screen is a stage: on {colors.white} at the left, the
     headline in {typography.display}, one {typography.lede} line and two actions (a
     {colors.primary} button and a "Learn more ›" chevron link); at the right, the product
     photographed close, in a tile with {rounded.tile} corners on a {colors.stage} ground. After
@@ -172,23 +171,21 @@ sections:
     dont:
       - rule: "Don't use stock photographs of handshakes, laptops or skylines."
         why: "They are the generated enterprise default and say nothing about this company; the stage and tiles show what it makes and where it is used."
-      - rule: "Don't set text on a photograph or lay a scrim over one."
-        why: "Words sit on white or graphite here, which lets the product fill its tile edge to edge with nothing dimming it."
-      - rule: "Don't add gradients or glass."
-        why: "They are the generated technology-site default; the stage is a flat pale blue, and that flatness is what lights the product."
+      - rule: "Don't add glass."
+        why: "It is the generated technology-site default; the stage is a flat pale blue, and that flatness is what lights the product."
       - rule: "Don't add a second accent colour or use {colors.primary} as a band ground."
         why: "One blue means 'you can click this'; a blue band or a second colour would make the page louder and the links harder to find."
       - rule: "Don't use shadows."
         why: "Depth comes from the stage's pale blue and the tiles' {colors.cloud} fills; a shadow adds a third surface the system does not have."
       - rule: "Don't use pills or circles."
-        why: "The rounded rectangle is keystone's one shape, the tile; a pill or circle reads as a consumer app, not a keynote."
+        why: "The rounded rectangle is this system's one shape, the tile; a pill or circle reads as a consumer app, not a keynote."
   responsive_behavior: >
     Below 1024px the head stacks: text first, then the stage tile full width at 4/3. Tiles go two
     across, then one below 640px. Figures go two across, then one. Section padding {spacing.step-xl} →
     {spacing.step-lg}.
   known_gaps: >
     A company with no photograph of its product or work fills the stage with its best photograph of
-    people at work, still in the rounded tile; with neither, keystone is the wrong system. No icon
+    people at work, still in the rounded tile; with neither, this is the wrong system. No icon
     set.
 
 # Component recipes, by part: not compiled into the theme; read them with sections.components.
@@ -257,11 +254,10 @@ x_invariants:
   style:
     - "The stage head: text on 1–6 on {colors.white}, the product in a {rounded.tile} tile on {colors.stage} on 7–12."
     - "Tiles and cards end in a {colors.primary} chevron link; figures are set in {typography.figure} on the one {colors.graphite} band."
-    - "One family (Figtree), one accent ({colors.primary}), no shadows, no gradients, no words on photographs."
+    - "One family (Figtree), one accent ({colors.primary}), no shadows."
   accessible:
     - "{colors.ink} on {colors.white} 18.5:1; {colors.primary} on {colors.white} 6.4:1; {colors.white} on {colors.graphite} 16.9:1; {colors.ink-soft} on {colors.cloud} 7.3:1."
     - "Every control 48px or more; a whole tile is one link with a visible focus ring."
-    - "No text on a photograph anywhere."
 
 x_imagery:
   role: >
@@ -280,12 +276,11 @@ x_imagery:
   caption: >
     Optional, {typography.caption} {colors.ink-soft}, {spacing.step-xs} under a photograph.
   forbidden:
-    - "words on a photograph, or a scrim"
     - "a stock handshake, laptop or skyline standing for the company"
-    - "a gradient or glass effect"
+    - "a glass effect"
   no_assets_supplied: >
     With no product photograph, the stage carries the best photograph of people at work; with no
-    photographs at all, keystone is the wrong system.
+    photographs at all, this is the wrong system.
 
 x_emphasis:
   device: "the figures set in `text-figure` `text-white` on the `bg-graphite` band, each with a `text-copy` `text-white` label"
@@ -293,12 +288,11 @@ x_emphasis:
   why: "A keynote's one dark slide is where the numbers land; one band of weight on a bright page is what makes it serious."
 
 x_motion:
-  principle: "Composed and quick; nothing waits for animation."
+  principle: "Composed and quick."
   entrance: "On load the stage tile fades in and scales from 0.98 to 1 over 500ms; the text is already there."
   signature: "On hover or focus a tile's photograph scales to 1.03 inside its rounded frame over 300ms and its chevron moves 4px right."
-  scroll: "Nothing arrives on scroll."
   reduced: "Under prefers-reduced-motion nothing moves and nothing is hidden; with script off the page is complete."
-  mechanism: "CSS only: the template's data-rise (the first screen) and data-reveal (a later band) in styles/input.css, and group-hover/group-focus-visible scale and translate on tiles."
+  mechanism: "The template's data-rise and data-reveal (styles/input.css, static/motion.js), and group-hover/group-focus-visible scale and translate on tiles."
 
 x_layout:
   measure:
@@ -339,7 +333,6 @@ x_layout:
     index: { as: "grid", look: "logos or names of child companies or pages on {colors.cloud} tiles at {rounded.tile}, each with one line and a chevron link", counts: "2–4: across. 5–8: rows of 4. 9+: rows of 4, names only." }
   focal: "The stage's product leads the page. In each band after, the tile's photograph leads and the chevron link finishes it; the graphite figures band is the one moment of weight."
   never:
-    - "words on a photograph, or a scrim"
-    - "a gradient, glass or shadow"
+    - "glass or a shadow"
     - "a second accent colour, or {colors.primary} as a band ground"
     - "a stock handshake, laptop or skyline standing for the company"

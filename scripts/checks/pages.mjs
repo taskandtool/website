@@ -26,7 +26,7 @@ import { chromaHue, luminance, ratio, readTheme } from "../theme.mjs";
 /** Which area each rule belongs to; any other is one of the tropes skill's, so copy. */
 const AREA = {
   copy: ["em-dash", "arrow-cta", "old-builder"],
-  design: ["refused-class", "unknown-utility", "custom-css", "raw-style", "phone-grid", "video-autoplay", "contrast", "same-hue-text", "dark-bands", "adjacent-ground", "entrance-everywhere", "card-in-card", "side-stripe", "italic-heading-word", "eyebrow", "icon-card-row", "numbered-markers", "repeated-photo", "tinted-grounds", "default-font", "declared-unknown"],
+  design: ["refused-class", "unknown-utility", "custom-css", "raw-style", "phone-grid", "video-autoplay", "contrast", "same-hue-text", "dark-bands", "adjacent-ground", "card-in-card", "side-stripe", "italic-heading-word", "eyebrow", "icon-card-row", "numbered-markers", "repeated-photo", "tinted-grounds", "default-font", "declared-unknown"],
   seo: ["html-lang", "single-h1", "heading-order", "missing-title", "title-length", "missing-description", "description-length", "duplicate-title", "img-alt", "img-src", "input-label"],
   facts: ["unsourced-stars", "photo-undescribed"],
 };
@@ -60,7 +60,7 @@ export function pageFindings() {
   // ── findings ──────────────────────────────────────────────────────────────
   const findings = [];
   const HINTS = new Set(["same-hue-text", "dark-bands", "adjacent-ground", "card-in-card", "side-stripe",
-    "icon-card-row", "eyebrow", "italic-heading-word", "entrance-everywhere", "declared-unknown",
+    "icon-card-row", "eyebrow", "italic-heading-word", "declared-unknown",
     "numbered-markers", "arrow-cta", "title-length", "description-length",
     "duplicate-title", "tinted-grounds", "default-font", "repeated-photo"]);
   const allowed = (el, rule) => {
@@ -94,10 +94,8 @@ export function pageFindings() {
   const refuse = [
     [/^(bg|text|border|from|to|via|ring|outline|fill|stroke)-\[#/, "a hex colour in markup; give the colour a role in design/system.yaml and run npm run apply-design"],
     [/^(bg|text|border|ring|outline)-(gray|slate|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|white|black)(-|$)/, "a Tailwind default colour; use the theme's tokens (bg-canvas, bg-panel, bg-night, text-ink…)"],
-    [/^(bg-gradient-|bg-linear-|bg-radial-|bg-conic-)/, "a gradient; use a flat token ground, or scrim / scrim-up for words over a photograph"],
-    [/^(backdrop-blur|blur-|drop-shadow-)/, "blur or glass; give depth with the theme's grounds instead"],
     [/^(bg-clip-text|text-transparent)$/, "gradient text; set the heading in a token colour"],
-    [/^animate-/, "an animation utility; motion here is data-rise, data-reveal and data-marquee (styles/input.css), each with its reduced-motion state"],
+    [/^animate-/, "an animation utility; motion here is data-rise, data-reveal, data-wipe and data-marquee (styles/input.css), each with its reduced-motion state"],
     [/^(tracking|leading)-/, "a tracking or leading override; the size token carries both"],
     [/^font-(bold|extrabold|black)$/, "a weight above the heading weight; use the size tokens' weights or font-semibold"],
     [/^text-\[(?!clamp)/, "an arbitrary text size; add a type style to design/system.yaml and run npm run apply-design"],
@@ -243,8 +241,6 @@ export function pageFindings() {
     grounds.forEach((g, i) => {
       if (i && g && g === grounds[i - 1]) report("adjacent-ground", page, bands[i], `bands ${i} and ${i + 1} share bg-${g}; change one ground, or merge the two bands`);
     });
-    const moving = bands.filter((b) => b.querySelector("[data-rise], [data-reveal]") || b.hasAttribute?.("data-rise") || b.hasAttribute?.("data-reveal") || /\b(starting:|transition-(opacity|transform|all))/.test(b.toString())).length;
-    if (moving > 3) report("entrance-everywhere", page, null, `an entrance animation in ${moving} bands; keep the one moment that explains something and let the rest be still`);
 
     // generated-UI patterns
     const isCard = (el) => {

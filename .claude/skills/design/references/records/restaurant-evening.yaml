@@ -1,11 +1,11 @@
-# Claret: a wine list after dark. The page is a deep claret room; the photographs are the
+# restaurant-evening: a wine list after dark. The page is a deep claret room; the photographs are the
 # lit plates on the table, and the white cloth is the relief between rooms. One committed
 # colour (claret) with one bright note (blush), a high-contrast display serif set large and
 # short, and one signature move: food is shown as a round plate (a circle), never a
 # rectangle. Not beige, no
 # numbered sections or eyebrow labels, body at 18px and section heads at 48px.
-id: claret
-title: Claret
+id: restaurant-evening
+title: Restaurant evening
 summary: >
   A dark, committed-colour system for places people go in the evening: a deep claret
   ground with white cloth bands between, cream type on the dark and claret type on the
@@ -121,7 +121,7 @@ tokens:
     wide: "{containers.content}"
 sections:
   overview: >
-    Claret is one room lit for the evening. The head and about half the bands sit on
+    This system is one room lit for the evening. The head and about half the bands sit on
     {colors.claret}, a deep red-brown that makes food photography glow; {colors.cloth}, a
     plain white like a tablecloth, carries the bands between, with claret type, so the red
     reads as a choice and not a wall. {colors.claret-deep} carries the footer, and
@@ -164,7 +164,7 @@ sections:
     page's statement is and counts as neither. Every band holds one idea and one photograph at most, so the page stays
     sparse and each image is lit.
   elevation_and_depth: >
-    Flat. No shadows, no blur, no gradients. Depth comes from the plate crossing a band's
+    Flat. No shadows, no blur. Depth comes from the plate crossing a band's
     edge and from the change between the dark room, the white cloth and the blush band.
   components: >
     Three shapes. The circle ({rounded.round}) for plates, portraits and every button. A
@@ -310,7 +310,7 @@ x_imagery:
     Plates: aspect-square, rounded-full, object-cover, object-center, on a {colors.wine}
     frame, at 5–6 columns in the head (crossing the band's lower edge by {spacing.step-lg}) and
     4 columns in a row. Other photographs: {rounded.soft} corners, object-cover, at their
-    own ratio, at up to 7 columns. No overlay, no scrim, no filter, no border, no shadow.
+    own ratio, at up to 7 columns. No filter, no border, no shadow.
   aspect_ratios: ["1/1", "4/3", "3/2"]
   caption: >
     Optional, {typography.caption} in the band's text colour, {spacing.step-sm} beneath the image,
@@ -331,12 +331,12 @@ x_emphasis:
   why: "One colour block is the statement; five plates in a row are five awards counted at a glance, in the shape the whole system serves on. The source is said once, not under every figure on the page."
 
 x_motion:
-  principle: "One orchestrated entrance and one signature gesture. Nothing else moves, and no band fades in just because it scrolled into view."
+  principle: "An orchestrated entrance and the signature gesture: a plate set down, and turned on hover."
   entrance: "On load, the head's words rise 24px and fade in over 1000ms ease-out, staggered 0, 150 and 300ms; the head's plate is set down 200ms later, from 90% scale, -12 degrees and transparent to rest."
   signature: "A plate turns 6 degrees on hover over 700ms ease-out, like a plate turned on the table to show it."
-  scroll: "A row of plates arrives with the same set-down turn, 150ms apart; a list of names arrives one by one, 60ms apart; the one figure, or its row of discs, is set down like plates. No other band animates."
+  scroll: "A row of plates arrives with the same set-down turn, 150ms apart; a list of names arrives one by one, 60ms apart; the one figure, or its row of discs, is set down like plates."
   reduced: "Under prefers-reduced-motion nothing moves and nothing is hidden; with script off the page is complete."
-  mechanism: "CSS only: the template's data-rise (the first screen) and data-reveal (a later band) in styles/input.css; hover uses motion-safe: variants."
+  mechanism: "The template's data-rise and data-reveal (styles/input.css, static/motion.js); hover uses motion-safe: variants."
 
 x_layout:
   measure:

@@ -1,9 +1,9 @@
-# quiet: the minimal arm. Everything the other systems add, this one
+# minimal-product: the minimal arm. Everything the other systems add, this one
 # leaves out: no second colour, no second typeface, no rules, no surfaces, no
-# shadows, no radii, no motion. One weight change. The photograph is the page;
+# shadows, no radii. One weight change. The photograph is the page;
 # the type is its caption.
-id: quiet
-title: Quiet
+id: minimal-product
+title: Minimal product
 summary: >
   A monochrome minimal system: white ground, one graphite ink, one grotesk at a
   single weight with one medium exception, and vertical space measured in
@@ -102,7 +102,7 @@ tokens:
     wide: "{containers.content}"
 sections:
   overview: >
-    Quiet is a white page with photographs on it. The ground is {colors.paper}
+    This system is a white page with photographs on it. The ground is {colors.paper}
     and it never changes: there are no bands, no alternate surfaces, no dark
     footer. Text is {colors.ink}, a graphite chosen to be visibly grey rather
     than black, and secondary text is {colors.ink-quiet}. One grotesk, Hanken
@@ -148,8 +148,7 @@ sections:
     the structure without a single rule being drawn.
   elevation_and_depth: >
     None. No shadow, no border, no surface change, no blur. The page is one
-    plane. A photograph is not raised above it, framed within it, or faded
-    into it; it is simply a rectangle of the page that happens to be a
+    plane. A photograph is not raised above it or framed within it; it is simply a rectangle of the page that happens to be a
     photograph. Depth, where it exists, is inside the photographs.
   components: >
     One radius, {rounded.none}. Every image, button, input and surface has
@@ -179,17 +178,15 @@ sections:
         why: "It is the single weight change; spent on subheadings it becomes ordinary bold and the page loses its one form of emphasis."
     dont:
       - rule: "Don't draw a rule, border or divider anywhere except the one-pixel {colors.line} beneath an input."
-        why: "The system has no lines. A single hairline between sections restores the newspaper structure that every other system uses and quiet exists to do without."
-      - rule: "Don't place text on a photograph, and don't apply a scrim, gradient, tint or filter to one."
-        why: "The photograph is shown as taken; a scrim admits the picture cannot carry the page alone, which is the system's whole premise."
+        why: "The system has no lines. A single hairline between sections restores the newspaper structure that every other system uses and this system exists to do without."
+      - rule: "Don't apply a tint or filter to a photograph."
+        why: "The photograph is shown as taken, which is the system's whole premise."
       - rule: "Don't introduce a second colour, including a tinted grey; a brand colour, when one is given, replaces {colors.primary} on the one filled button and goes nowhere else."
         why: "An accent would become the emphasis device and the figure, the label weight and the whitespace would all stop working."
       - rule: "Don't centre the h1 or stack headline, subhead and button in a centred column."
-        why: "Centring is symmetric and quiet is asymmetric; the offset column is what distinguishes a gallery label from a generic hero."
+        why: "Centring is symmetric and this system is asymmetric; the offset column is what distinguishes a gallery label from a generic hero."
       - rule: "Don't set text lighter than {colors.ink-quiet}, and never place it on {colors.line}."
         why: "Light grey on white is how minimal pages fail accessibility; {colors.ink-quiet} is the lowest value that clears 4.5:1 on both grounds, and it measures 3.83:1 on {colors.line}."
-      - rule: "Don't animate anything, including hover on images."
-        why: "Motion is a form of emphasis and this system has given that role to stillness; a fade-in says the page is performing."
       - rule: "Don't add an icon, glyph or arrow to a link or button."
         why: "Every element must justify its existence; an arrow beside a button's words adds nothing the words did not say."
   responsive_behavior: >
@@ -206,8 +203,7 @@ sections:
     identity is the white sheet. No data-visualisation palette exists: a
     chart, if unavoidable, is drawn in {colors.ink} and {colors.line} only.
     No icon set is defined because the system uses no icons. Hanken Grotesk
-    is on Google Fonts; the fallback is system-ui. Motion is defined as
-    absent, not as unspecified.
+    is on Google Fonts; the fallback is system-ui.
 
 # Component recipes, by part: not compiled into the theme; read them with sections.components.
 x_components:
@@ -271,7 +267,7 @@ x_invariants:
     - "One ground, {colors.paper}. No bands, no alternate surface, no dark footer."
     - "No rules, borders, shadows or radii, with the single exception of the {colors.line} underline beneath an input."
     - "One typeface at 400; {typography.label} at 500 is the only other weight and is limited to names, the wordmark and the primary action."
-    - "Text is never placed on a photograph and a photograph is never tinted, cropped round or framed."
+    - "A photograph is never tinted, cropped round or framed."
     - "Nothing is set in capitals; no icons, glyphs or arrows."
   accessible:
     - "Text never lighter than {colors.ink-quiet}: 5.74:1 on {colors.paper}, 5.13:1 on {colors.mist}."
@@ -287,9 +283,9 @@ x_imagery:
   treatment: >
     Full-bleed to the viewport, or at the container width, centred. Or
     columns 6 to 12. Square corners, no
-    border, no shadow, no overlay, no scrim, no filter, no hover state.
+    border, no shadow, no filter.
     Rendered at intrinsic aspect ratio with width and height attributes.
-    Never cropped to a shape. Never placed behind text.
+    Never cropped to a shape.
   aspect_ratios: ["16/9", "3/2", "1/1"]
   caption: >
     A caption sits in {typography.caption} and {colors.ink-quiet},
@@ -297,9 +293,8 @@ x_imagery:
     edge, one line, rarely two. Its words come from the brand folder (see
     standards/copy.md).
   forbidden:
-    - "text, a heading, a logo or a button over a photograph"
-    - "scrim, gradient, duotone, tint or filter"
-    - "rounded corners, borders, shadows or hover zoom"
+    - "duotone, tint or filter"
+    - "rounded corners, borders or shadows"
     - "a photograph smaller than half its column"
     - "two photographs side by side at equal size"
   no_assets_supplied: >
@@ -307,22 +302,21 @@ x_imagery:
     do NOT substitute an illustration or a colour block. Keep the layout and
     the spacing: the photograph's columns stay as empty {colors.paper}, and
     the text columns and the figure, when there is one, hold their positions.
-    An empty column may carry the pipeline's NEED placeholder; never invented
-    text.
+    A column may stay empty.
 
-# Quiet has no accent colour and no surface, so emphasis is carried by size:
+# This system has no accent colour and no surface, so emphasis is carried by size:
 # one figure at 112px, weight 400.
 x_emphasis:
   device: "the fact as one short sentence in `text-display` `text-ink`, weight 400, the number as a numeral inside it (\"5 years running.\"), never alone, with its detail (the years, the source) in `text-caption` `text-ink-quiet` beneath; `text-figure` is for a number with no short sentence to carry it (a price, a percentage, a year), and then beside a photograph"
   applies_to: "at most one statistic per page"
   why: "There is no colour and no surface to spend; size is the only currency, and a large light sentence is spent on the fact itself, where a lone numeral reads as a statistic."
 
-# Layout for every band of every page, in quiet's own terms. Distance is the only
+# Layout for every band of every page, in this system's own terms. Distance is the only
 # structural device, the grid is used asymmetrically, and a photograph leads only
 # where the page is persuading. Look only: no page type, no content.
 x_motion:
-  principle: "still: motion is a form of emphasis and this system has given that role to stillness; a fade-in says the page is performing. The photograph and the words are simply there, and the button's fill changes to {colors.ink-quiet} on hover without a transition."
-  reduced: "nothing moves in any case"
+  principle: "The photograph and the words are simply there, and the button's fill changes to {colors.ink-quiet} on hover."
+  reduced: "nothing is hidden at any time"
 
 x_layout:
   measure:

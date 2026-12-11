@@ -19,6 +19,9 @@ node_modules/
 raw/
 uploads/
 
+# Drawn by the social-post skill's social_mockup.py
+creatives/*/mockup.html
+
 # Tool noise
 __pycache__/
 *.pyc

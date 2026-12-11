@@ -77,18 +77,19 @@ desktop.
 ### Skills in this repo
 
 A skill is a set of instructions for one kind of work. The agent loads a
-skill when it needs one. This repo has 15:
+skill when it needs one. This repo has 18:
 
 | Skill | The agent uses it to |
 |---|---|
-| `new-site` | build a new site in order: the homepage, the design, the other pages, the launch |
+| `new-site` | build your site from something to look at: your current site, a site you like, or one of the built-in designs |
 | `pages` | plan the pages a business needs. It has guides for 18 kinds of page |
 | `design` | set the colors, type, photos and layout, and review each page |
 | `writing` | write in the owner's voice and edit the draft |
 | `tropes` | spot machine-sounding phrases |
 | `brand` | gather facts and the brand's look from the sources above |
-| `migrate-site` | move your current site to the new one and redirect every old link |
+| `migrate-site` | read your current site into notes: its facts, reviews, photos and pages. It can keep every old link working |
 | `website` | run the site day to day: edits, blog posts, SEO and going live |
+| `ads` `social-post` `research` | make ads and social posts with their pictures and show each as its feed will. `research` reads competitors and what customers say |
 | `forms` `booking` `payments` `admin` `customers` `reports` `data` | add forms, bookings, Stripe payments, an admin page for the team, customer notes and reports. `data` is their shared database code |
 
 The agent runs scripts to read a website, list the photos it can put on a
@@ -121,6 +122,13 @@ They can search, filter, change a status, act on many rows at once and
 export to CSV.
 
 <img src="https://taskandtool.com/images/marketing/northline-gardens-site-book-phone.webp" width="300" alt="The Northline Gardens Book a visit form at phone width. Fall cleanup and Hedges are picked under What needs doing. Below is a choice of days.">
+
+### Ads and social posts
+
+Ask the agent for a social post or an ad about one of your pages. It writes
+the piece from your notes and starts from your own photos. It can also make
+a picture. You see each piece as it will look in the feed before you
+approve it.
 
 ### Scheduled prompts and scripts
 
@@ -178,7 +186,7 @@ styles/           the Tailwind theme, compiled from the design system
 static/           images and other files served as they are
 scripts/          the build, the checks, reading a site, applying the design
 test/             the tests
-.claude/skills/   the 15 skills
+.claude/skills/   the 18 skills
 AGENTS.md         what the agent reads first
 .taskandtool/     setup for an install on Task & Tool
 starter-app.json  what the app needs and its chat suggestions

@@ -24,7 +24,7 @@ x_declares_reasons          one paragraph per declared name
 x_imagery                   role, density, treatment, aspect ratios, captions, forbidden,
                             what happens with no photographs
 x_emphasis                  how the one figure a page leads on is set
-x_motion                    one entrance and one signature gesture, or "still: <why>"
+x_motion                    what moves and how: arrival, the signature gesture, hover, the reduced state
 x_layout                    how any band of any page is laid out (below)
 ```
 
@@ -40,7 +40,7 @@ the record: `npm run apply-design` names any role the base stylesheet reads that
 the record lacks, and `npm run check:design` names any class a page uses that no
 token makes.
 
-| Role | What it is | Claret would map |
+| Role | What it is | `restaurant-evening` would map |
 |---|---|---|
 | `canvas` | the page ground | `cloth` |
 | `surface` | a raised card or framed visual | `cloth` |
@@ -56,7 +56,7 @@ their own names, with a sentence each in `sections.colors`. Typography
 needs `display`, `section`, `title`, `lede`, `copy` and `label`; the family
 of `display` becomes `font-display`, and the family of `copy` becomes
 `font-body`. Spacing needs `section` and `lead`, containers `content` and
-`wide`, rounded `control` and `card`. Give a role the system has no use for
+`wide`, rounded `control` and `card`, easing `soft` and `arrive`. Give a role the system has no use for
 the nearest value anyway: the footer and the shared components use it.
 
 ## The bar
@@ -82,8 +82,8 @@ the nearest value anyway: the footer and the shared components use it.
    words), where the words go and how they stay readable, and the fallback
    when there is no such picture.
 5. **Imagery and motion are always stated.** `x_imagery` says what role
-   pictures play and what happens with none; `x_motion` is one entrance and
-   one gesture, or `principle: "still: <why>"` and `reduced`.
+   pictures play and what happens with none; `x_motion` says what moves,
+   how (distance, time, order), and what reduced motion shows.
 6. **Type has floors.** Body text at least 18px; section heads at least
    2.5 times the body.
 7. **Every reference is written `{group.name}`** (`{colors.night}`,
@@ -116,8 +116,8 @@ x_layout:
 
 Plan for counts: six services, forty menu items and four people must each
 come out right. For a count that divides badly (four people in three
-columns), say what to do instead. Tally's `shapes` block is the fullest
-example.
+columns), say what to do instead. The `home-services` record's `shapes` block is
+the fullest example.
 
 ## A worked example: the identity
 
@@ -136,5 +136,5 @@ Photography:        Three finished kitchens from this year
 
 Everything on the page follows from those lines: the h1 is the owner's
 claim in their words, the process is four rows because there are four
-steps, and the one motion is the button press. An identity that says "premium"
+steps, and the signature motion is the button press. An identity that says "premium"
 or "modern" needs rewriting.

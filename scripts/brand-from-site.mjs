@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// A first homepage's starting point from the business's current site:
+// The brand notes, filled from the business's current site:
 // `npm run brand-from-site -- https://theirsite.com [--max-pages N]`.
 //
 // Reads the page given and the pages its menu links to (tt-crawl brand, twelve
@@ -230,12 +230,12 @@ if ((photoRows.length || videoRows.length) && existsSync(imagesNote) && /\| to f
   } catch {}
   const shape = (v) => (v.width ? `${v.width}x${v.height}, ${v.seconds}s, ${v.width >= v.height ? "landscape" : "portrait"}` : "video");
   const rows = [
-    ...photoRows.map((r) => `| ${r.file} (${r.width}x${r.height}) | | | | | | ${r.source} |`),
-    ...videoRows.filter((v) => v.frame).map((v) => `| ${v.file} (video: ${shape(v)}) | | | | | | ${v.source} |`),
+    ...photoRows.map((r) => `| ${r.file} (${r.width}x${r.height}) | | | | ${r.source} |`),
+    ...videoRows.filter((v) => v.frame).map((v) => `| ${v.file} (video: ${shape(v)}) | | | | ${v.source} |`),
   ].join("\n");
   writeFileSync(imagesNote, readFileSync(imagesNote, "utf8").replace(/^\| to fill \|.*$/m, rows));
   wrote.push(`${imagesNote}: a row for each photograph${photoSheet ? `, numbered in ${photoSheet}` : ""}`);
-  describe = `${photoSheet ? `look at ${photoSheet} and ` : ""}describe each photograph and video once in ${imagesNote}${photoSheet ? " (numbered in the table's order)" : ""}: what it shows, who, the focal point, its best use (hero, feature, gallery, or skip: a flyer, collage, watermark or blur)`;
+  describe = `${photoSheet ? `look at ${photoSheet} and ` : ""}describe each photograph and video once in ${imagesNote}${photoSheet ? " (numbered in the table's order)" : ""}: what it shows, who, the focal point`;
 }
 
 // ── the proof: what others say ────────────────────────────────────────────
@@ -508,7 +508,7 @@ const ratings = ratingRows.map((r) => `${r.value} from ${r.count || "?"} on ${r.
 const next = [
   ...(describe ? [describe] : []),
   services ? `write public/services.md from ${dir}/${services}` : "write public/services.md from the homepage's words",
-  "find the rest of the proof, then design and build the homepage with all of it on it (the new-site skill's homepage, from 'All the proof')",
+  "finish the notes (the migrate-site skill's \"What is yours\"), then build with the new-site skill",
 ];
 const list = (title, items) => (items.length ? `${title}\n${items.map((d) => `  ${d}`).join("\n")}\n` : "");
 // the old homepage's sections, by their headings: the first screen's h1, then each h2

@@ -1,11 +1,10 @@
-# Open: the open invitation. For places and events whose action is "join us" (a park, a venue, a
+# venue-event: the open invitation. For places and events whose action is "join us" (a park, a venue, a
 # festival, a launch, a community): the first screen is the brand's own landscape video, full
 # screen, with a short headline; at the fold, a clean white band that is the signup itself, one
 # oversized field and a button. Below, mostly white, with what's on as dated rows in big numerals
-# and one bright accent. Bricolage Grotesque, friendly and loud in the heads. Built 2026-09-24 on
-# The Bay Sarasota.
-id: open
-title: Open
+# and one bright accent. Bricolage Grotesque, friendly and loud in the heads.
+id: venue-event
+title: Venue event
 summary: >
   An invitation system: a full-screen landscape video with a short headline, then a white band at
   the fold that is the signup itself (one oversized email field and a button), then a bright,
@@ -123,7 +122,7 @@ tokens:
     wide: "{containers.content}"
 sections:
   overview: >
-    Open is an invitation. The first screen is the place in motion: the brand's own landscape
+    This system is an invitation. The first screen is the place in motion: the brand's own landscape
     video, muted and looping, full screen, with a short headline centred low in {colors.white} on
     a soft dark foot. At the fold the page turns {colors.white} and asks one thing: an oversized
     email field and a {colors.primary} button on one line, with the promise beside it. Below, a
@@ -172,7 +171,7 @@ sections:
         why: "The dates are the reason to come back; set large, they make the page read as alive."
     dont:
       - rule: "Don't put the form over the video, or frost it."
-        why: "That is crest's and vesper's move; here the video stays clear and the page turns white to ask."
+        why: "That is outdoor-services' and barber-after-dark's move; here the video stays clear and the page turns white to ask."
       - rule: "Don't set white text on {colors.primary}."
         why: "It fails contrast (2.85:1); the accent carries {colors.ink}."
       - rule: "Don't use a beige or cream ground."
@@ -185,7 +184,7 @@ sections:
     padding {spacing.step-xl} → {spacing.step-lg}.
   known_gaps: >
     A brand with no clean landscape video uses its widest sharp photograph the same
-    way; with neither, open is the wrong system. The signup needs its real fields and where it
+    way; with neither, this is the wrong system. The signup needs its real fields and where it
     sends; without them it is a button to the brand's own signup page. No icon set.
 
 # Component recipes, by part: not compiled into the theme; read them with sections.components.
@@ -265,7 +264,7 @@ x_imagery:
     Head: a landscape video at 720p or better with no burned-in text, muted, looping, inline,
     full screen, object-cover, with its poster and a pause button at the bottom right, under a
     {colors.ink} gradient rising from the bottom (75% held across the lowest 35%, transparent by 60% of the
-    height). Inside bands: photographs at {rounded.card}, 4/3 or 3/2, object-cover, no overlay.
+    height). Inside bands: photographs at {rounded.card}, 4/3 or 3/2, object-cover.
   aspect_ratios: ["16/9", "4/3", "3/2", "1/1", "4/5"]
   caption: >
     Optional, {typography.caption} {colors.muted}, {spacing.step-sm} under a photograph: the event and
@@ -274,7 +273,7 @@ x_imagery:
     - "a video with burned-in titles as the head"
     - "a form over the video"
   no_assets_supplied: >
-    No video: the widest sharp photograph fills the head the same way. Neither: open is the wrong
+    No video: the widest sharp photograph fills the head the same way. Neither: this is the wrong
     system.
 
 x_emphasis:
@@ -283,12 +282,12 @@ x_emphasis:
   why: "A date is the most concrete invitation there is: come on this day."
 
 x_motion:
-  principle: "The video moves; the page mostly doesn't."
+  principle: "The video moves."
   entrance: "On load the headline rises 20px and fades in over 900ms, 300ms after the video's first frame; at the fold the signup field and button rise 16px as they enter, once."
   signature: "The head video loops, muted; the signup field's outline turns {colors.ink} on focus and the button nudges 2px on hover."
-  scroll: "Event rows fade in 60ms apart as the band enters; nothing else animates on scroll."
+  scroll: "Event rows fade in 60ms apart as the band enters."
   reduced: "Under prefers-reduced-motion the video shows its poster, nothing moves, nothing is hidden; with script off the page is complete."
-  mechanism: "CSS only: the template's data-rise (the first screen) and data-reveal (a later band) in styles/input.css; a short script lets the pause button toggle the video and its label."
+  mechanism: "The template's data-rise and data-reveal (styles/input.css, static/motion.js); a short script lets the pause button toggle the video and its label."
 
 x_layout:
   measure:
